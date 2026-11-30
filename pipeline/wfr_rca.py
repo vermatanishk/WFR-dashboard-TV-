@@ -65,7 +65,7 @@ import wfr_expiry as _X
 TREE = {
     "Wrong medicine": [_two(WM_LASA, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_FAM, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_DIFF, [WM_BIN, WM_BATCH, WM_OTH]),
                        (WM_SAME, []), (WM_NL, []), (WM_NP, []), (PENDING, []), (OLD, [])],
-    "Missing / short qty": [_two(MQ_SKU, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), _two(MQ_ITEM, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (OLD, [])],
+    "Missing / short qty": [_two(MQ_SKU, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), _two(MQ_ITEM, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (PENDING, []), (OLD, [])],
     "Expiry": _X.TREE,
 }
 
@@ -228,7 +228,7 @@ def wm_complaint(inp, order, drugs, has_return):
 # ------------------------------------------------------------------------------------------------ missing quantity
 def mq_complaint(inp, order, drugs, ticket, wh_input, date_str):
     if order not in inp.done["mq"]:
-        return [PENDING, PENDING, "return-item lines of the order not pulled yet", "none"]
+        return [PENDING, "", "return-item lines of the order not pulled yet", "none"]
     from build_complaints import reason_type
     ls = [x for x in inp.mq.get(order, []) if reason_type(x["reason"]) == "Missing / short qty" and (not drugs or x["drug_code"] in drugs)]
     if ls:

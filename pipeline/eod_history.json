@@ -1878,5 +1878,37 @@
     "manifester": "Roopa_BLRWH"
    }
   ]
+ },
+ "2026-11-28": {
+  "total": 22,
+  "accepted": 2,
+  "by_category": {
+   "Missing/Wrong Qty": 13,
+   "Damaged/Defective": 3,
+   "Wrong Medicines": 3,
+   "Expiry Issue": 3
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "271575",
+    "order_id": 4947345,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "Nikhil-P_MUM / VishalS_MUM",
+    "packer": "Nikhil-P_MUM",
+    "qc": "SamirK",
+    "manifester": "Gauravj_MUM"
+   },
+   {
+    "ticket_id": "271577",
+    "order_id": 4931916,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Kavana_BLRWH",
+    "packer": "Kavana_BLRWH",
+    "qc": "Shwetha_BLRWH",
+    "manifester": "Roopa_BLRWH"
+   }
+  ]
  }
 }
