@@ -58,7 +58,7 @@ COLUMNS = ["Order ID", "Created date", "Complaint type", "Source", "Return reque
            "Ticket relation", "Ticket raised", "Ticket ID", "Ticket sub-disposition", "WH input", "Damage type", "Cold item",
            "Photo bucket", "Warehouse",
            "RCA read", "RCA investigation", "RCA no-decision reason", "RCA bucket 1", "RCA bucket 2", "RCA bucket 3", "RCA evidence basis",
-           "WFR cut 1", "WFR cut 2", "WFR cut detail", "WFR cut basis", "WH error log"]
+           "WFR cut 1", "WFR cut 2", "WFR cut detail", "WFR cut basis", "WH error log", "WFR cut 3", "WFR cut 4"]
 
 T_MATCH, T_OTHER, T_NONCMP, T_NONE = ("Filed under this complaint type", "Filed under another complaint type",
                                       "Filed as non-complaint (e.g. No longer needed)", "No ticket")
@@ -322,7 +322,7 @@ def main():
         return [oid, created, typ, src, state, reason, in_scope, rel, raised,
                 chosen[0]["ticket_id"] if chosen else "", (chosen[0]["sub_disposition"] or "") if chosen else "",
                 wh, dmg_type, "Yes" if any(x["cold"] for x in lines) else "No", pb,
-                wh_name.get(ws, f"WH {ws}" if ws is not None else "Unknown")] + rca_vals + [""] * 4 + ["No"]
+                wh_name.get(ws, f"WH {ws}" if ws is not None else "Unknown")] + rca_vals + [""] * 4 + ["No", "", ""]
 
     # One real complaint must be ONE row: a ticket explains at most one return complaint, and a ticket that explains a
     # return complaint never also becomes a "ticket only" complaint.
@@ -430,13 +430,18 @@ def add_wfr_cuts(rows, ret):
            "has_return": r[C["Source"]] != SRC_TKT,
            "drugs": sorted({x["drug_code"] for x in ret.get((r[0], r[C["Complaint type"]]), []) if x.get("drug_code")})} for r in todo]
     res = wfr_rca.analyse(cs)
-    i0 = C["WFR cut 1"]
+    import wfr_expiry
+    need = wfr_expiry.needed_lookups([c for c in cs if c["type"] == EXP])
+    (RAW / "exp_lookup_pending.json").write_text(json.dumps([[d, b] for d, b in need]))
+    if need:
+        print(f"expiry funnel: {len(need)} (drug, batch) lookups pending -> zoho_raw90/exp_lookup_pending.json")
     first = (datetime.strptime(max(r[1] for r in rows), "%Y-%m-%d") - timedelta(days=wfr_rca.WINDOW_DAYS - 1)).strftime("%Y-%m-%d")
     for r in todo:
         v = res[(r[0], r[C["Complaint type"]])]
         if r[1] < first:
-            v = [wfr_rca.OLD, "", "inputs are pulled for the last 60 days only", "none"]
-        r[i0:i0 + 4] = [v[0], v[1], v[2], v[3]]
+            v = [wfr_rca.OLD, "", "", "", "inputs are pulled for the last 60 days only", "none"]
+        r[C["WFR cut 1"]], r[C["WFR cut 2"]], r[C["WFR cut 3"]], r[C["WFR cut 4"]] = v[0], v[1], v[2], v[3]
+        r[C["WFR cut detail"]], r[C["WFR cut basis"]] = v[4], v[5]
 
 
 def tab_exports(out):

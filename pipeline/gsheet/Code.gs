@@ -2,11 +2,11 @@
  * WFR live sheet - follows git. Rebuilds from the public GitHub repo (the 7 pm refresh session pushes it):
  *
  *   Tab order (always enforced after a refresh):
- *     1 Summary        max 8 rows x 3 columns (WFR | Damage | Swap), last 30 days
+ *     1 Summary        month-on-month table (FORMULAS over the raw tabs) + max 8 rows x 3 columns (WFR | Damage | Swap), last 30 days
  *     2 WFR funnel     complaint baseline (return requests U Zoho tickets) with the root-cause cascade, 60 days, day-wise
  *     3 Order damage   same, physical damage by photo bucket
  *     4 Order Swap     swap cases attributed Warehouse vs Logistics
- *     5 WFR raw data / Damage raw data / Swap raw data   one row per complaint / case (the detailed breakdown of each view)
+ *     5 WFR raw data / Damage raw data / Swap raw data / Delivered raw   one row per complaint / case / delivery day (the detailed breakdown of each view)
  *     then Info, hidden spec tabs, and any other tab (e.g. "sreeniketh") - those are NEVER touched.
  *
  *   NOTHING IS EVER DELETED (owner, 2026-11-20): raw-data tabs are a cache = archive U latest export, upserted by key
@@ -32,10 +32,12 @@ var SWAP = { exp: BASE + 'swap_export.json', spec: BASE + 'swap_view_spec.json',
 // Complaint baseline layer: union of ClickHouse return requests + Zoho tickets -> WFR funnel, Order damage, Summary.
 var CMP_VIEWS = [
   { exp: BASE + 'cmp_wfr_export.json', spec: BASE + 'cmp_wfr_view_spec.json', arch: ARCH_BASE + 'cmp_wfr_export_archive.json',
-    raw: 'WFR raw data', view: 'WFR funnel', specTab: 'WFR spec', keys: ['Order ID', 'Complaint type'], name: 'WFR funnel' },
+    raw: 'WFR raw data', view: 'WFR funnel', specTab: 'WFR spec', keys: ['Order ID', 'Complaint type'], name: 'WFR funnel', markLive: true },
   { exp: BASE + 'cmp_damage_export.json', spec: BASE + 'cmp_damage_view_spec.json', arch: ARCH_BASE + 'cmp_damage_export_archive.json',
     raw: 'Damage raw data', view: 'Order damage', specTab: 'Damage spec', keys: ['Order ID', 'Complaint type'], name: 'Order damage' }
 ];
+var DELIVERED = { exp: BASE + 'delivered_daily_export.json', arch: ARCH_BASE + 'delivered_daily_export_archive.json', raw: 'Delivered raw', keys: ['Created date'], name: 'Delivered orders' };
+var MONTHLY_URL = BASE + 'cmp_monthly.json';
 var RCA_EXPORT_URL = BASE + 'rca_export.json';          // freshness of the root-cause columns (shown on Info)
 var SANITY_URL = BASE + 'sanity_report.json';
 var SUMMARY_URL = BASE + 'cmp_summary.json';
@@ -43,7 +45,7 @@ var SUMMARY_TAB = 'Summary';
 var VIEW_TAB_COLOR = '#c0392b';      // dark red: the dashboard (view) tabs - raw-data tabs stay uncoloured
 var SUMMARY_TAB_COLOR = '#7f1d1d';   // darkest red: the Summary tab
 var STALE_DAYS = 2;                  // a layer more than this many days behind today (IST) is flagged STALE
-var TAB_ORDER = ['Summary', 'WFR funnel', 'Order damage', 'Order Swap', 'WFR raw data', 'Damage raw data', 'Swap raw data', 'Info'];
+var TAB_ORDER = ['Summary', 'WFR funnel', 'Order damage', 'Order Swap', 'WFR raw data', 'Damage raw data', 'Swap raw data', 'Delivered raw', 'Info'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('WFR')
@@ -61,7 +63,8 @@ function refreshAll() {
     try { fn(); } catch (e) { errors.push(label + ': ' + e.message); }
   }
   CMP_VIEWS.forEach(function (c) { run(c.name, function () { status[c.name] = refreshView_(c); }); });
-  run('Summary', function () { writeSummary_(fetchJson_(SUMMARY_URL)); });
+  run('Delivered raw', function () { upsertRaw_(DELIVERED.raw, fetchJson_(DELIVERED.exp), tryJson_(DELIVERED.arch), DELIVERED.keys); });
+  run('Summary', function () { writeSummary_(fetchJson_(SUMMARY_URL), tryJson_(MONTHLY_URL)); });
   run('Order swap', function () { status[SWAP.name] = refreshView_(SWAP); });
   run('Info', function () { writeInfo_(status, errors); });
   run('Tabs', orderTabs_);
@@ -72,9 +75,8 @@ function refreshAll() {
 function refreshView_(c) {
   var exp = fetchJson_(c.exp);
   var spec = fetchJson_(c.spec);
-  var arch = null;
-  try { arch = fetchJson_(c.arch); } catch (e) { arch = null; }   // archive is optional until the first push that contains it
-  var n = upsertRaw_(c.raw, exp, arch, c.keys);
+  var arch = tryJson_(c.arch);   // archive is optional until the first push that contains it
+  var n = upsertRaw_(c.raw, exp, arch, c.keys, c.markLive);
   saveSpec_(spec, exp, c.specTab);
   var raw = sheet_(c.raw).getDataRange().getValues();
   var st = statusText_(exp.t2_cap_date, exp.generated_at);
@@ -82,22 +84,150 @@ function refreshView_(c) {
   return { through: exp.t2_cap_date, generated: exp.generated_at, rawRows: n, stale: st.stale };
 }
 
-/** Summary: at most 8 rows x 3 columns, macro numbers only. */
-function writeSummary_(s) {
+/**
+ * Summary tab: (1) the month-on-month table - every number is a FORMULA over the raw tabs (WFR raw data / Delivered raw), so it can be traced and never goes stale;
+ * (2) below it the last-30-days table (WFR | Damage | Swap), max 8 rows x 3 columns.
+ */
+function writeSummary_(s, monthly) {
   var sh = sheet_(SUMMARY_TAB);
   sh.setTabColor(SUMMARY_TAB_COLOR);
   sh.clear();
+  var r0 = 1;
+  if (monthly) r0 = writeMonthly_(sh, monthly);
   var head = ['Metric'].concat(s.columns);
   var vals = [head].concat(s.rows.map(function (r) { return [r.label + '  (' + r.sub + ')'].concat(r.values); }));
-  sh.getRange(1, 1, 1, 1).setValue('Complaints raised ' + s.window[0] + ' to ' + s.window[1] + ' (last 30 days). Cells: count | % of the row named in brackets.').setFontStyle('italic');
+  sh.getRange(r0, 1, 1, 1).setValue('Last 30 days: complaints raised ' + s.window[0] + ' to ' + s.window[1] + '. Cells: count | % of the row named in brackets.').setFontStyle('italic');
   var st = statusText_(s.window[1], s.generated_at || '');
-  sh.getRange(2, 1).setValue(st.text).setFontColor(st.stale ? '#b91c1c' : '#15803d').setFontWeight('bold');
-  sh.getRange(3, 1, vals.length, head.length).setValues(vals);
-  sh.getRange(3, 1, 1, head.length).setFontWeight('bold').setBackground('#1f2937').setFontColor('#ffffff');
-  sh.getRange(3, 2, vals.length, head.length - 1).setHorizontalAlignment('right');
-  (s.footnotes || []).forEach(function (t, i) { sh.getRange(3 + vals.length + 1 + i, 1).setValue(t).setFontColor('#52514e'); });
+  if (!monthly) sh.getRange(2, 1).setValue(st.text).setFontColor(st.stale ? '#b91c1c' : '#15803d').setFontWeight('bold');
+  var top = r0 + 1;
+  sh.getRange(top, 1, vals.length, head.length).setValues(vals);
+  sh.getRange(top, 1, 1, head.length).setFontWeight('bold').setBackground('#1f2937').setFontColor('#ffffff');
+  sh.getRange(top, 2, vals.length, head.length - 1).setHorizontalAlignment('right');
+  (s.footnotes || []).forEach(function (t, i) { sh.getRange(top + vals.length + 1 + i, 1).setValue(t).setFontColor('#52514e'); });
   sh.setColumnWidth(1, 520);
-  for (var c = 2; c <= head.length; c++) sh.setColumnWidth(c, 130);
+  for (var c = 2; c <= Math.max(head.length, monthly ? monthly.months.length + 1 : 0); c++) sh.setColumnWidth(c, 130);
+}
+
+/** Month table with formulas. Returns the first free row after it. */
+function writeMonthly_(sh, monthly) {
+  var wsh = sheet_('WFR raw data'), dsh = sheet_(DELIVERED.raw);
+  var wHdr = wsh.getLastColumn() ? wsh.getRange(1, 1, 1, wsh.getLastColumn()).getValues()[0].map(String) : [];
+  var dHdr = dsh.getLastColumn() ? dsh.getRange(1, 1, 1, dsh.getLastColumn()).getValues()[0].map(String) : [];
+  var F = monthlyFormulas_(monthly, wHdr, dHdr, 'WFR raw data', DELIVERED.raw, 6);
+  var n = monthly.months.length, spec = monthlySpec_();
+  var st = statusText_(monthly.t2_cap_date, monthly.generated_at || '');
+  sh.getRange(1, 1).setValue('Month on month - WFR complaints and Warehouse-accepted mistakes per delivered order. One count per order. Every cell is a formula over the "WFR raw data" and "Delivered raw" tabs.')
+    .setFontWeight('bold');
+  sh.getRange(2, 1).setValue(st.text).setFontColor(st.stale ? '#b91c1c' : '#15803d').setFontWeight('bold');
+  sh.getRange(3, 1, 1, n + 1).setValues([['Month'].concat(monthly.months.map(function (m) { return m.label; }))])
+    .setFontWeight('bold').setBackground('#1f2937').setFontColor('#ffffff');
+  sh.getRange(4, 1, 2, n + 1).setNumberFormat('@');
+  sh.getRange(4, 1, 2, n + 1).setValues([['From (period start)'].concat(monthly.months.map(function (m) { return m.from; })),
+                                         ['To (period end; last month stops at T-2)'].concat(monthly.months.map(function (m) { return m.to; }))])
+    .setFontColor('#6b7280').setFontSize(9);
+  var body = spec.map(function (r, i) {
+    return [r.label + (r.sub ? '  (' + r.sub + ')' : '')].concat(F[i]);
+  });
+  var rng = sh.getRange(6, 1, body.length, n + 1);
+  rng.setValues(body.map(function (row) { return row.map(function (v, j) { return j === 0 ? v : v; }); }));
+  // setValues treats strings starting with '=' as formulas
+  spec.forEach(function (r, i) { sh.getRange(6 + i, 2, 1, n).setNumberFormat(r.numfmt).setHorizontalAlignment('right'); });
+  sh.getRange(6, 1, body.length, 1).setFontWeight('bold');
+  [2, 4, 7].forEach(function (i) { sh.getRange(6 + i, 1, 1, n + 1).setBackground('#fff3cd'); });   // the two ratio headline rows (complaints / orders, accepted / orders)
+  return 6 + body.length + 2;
+}
+
+/** The month table, declaratively - the SAME spec builds the formulas (monthlyFormulas_) and the node test evaluates it (monthlyEval_). */
+function monthlySpec_() {
+  return [
+    { key: 'orders', label: 'Total orders (delivered, net)', sub: 'each order once on its first delivery day; excl. later cancelled / lost / RTO and test accounts', kind: 'sum', numfmt: '#,##0' },
+    { key: 'complaints', label: 'WFR complaints (unique orders)', sub: 'wrong medicine, missing qty, expiry, MRP / batch', kind: 'countu', conds: [], numfmt: '#,##0' },
+    { key: 'complaints_ratio', label: 'WFR complaints / orders', sub: '% of delivered orders', kind: 'ratio', num: 'complaints', den: 'orders', mult: 1, numfmt: '0.00%' },
+    { key: 'complaints_per_1000', label: 'WFR complaints per 1,000 orders', sub: '', kind: 'ratio', num: 'complaints', den: 'orders', mult: 1000, numfmt: '0.00' },
+    { key: 'complaints_per_day', label: 'Complaints per day', sub: 'calendar days of the period', kind: 'perday', num: 'complaints', numfmt: '0.0' },
+    { key: 'accepted', label: 'WFR accepted (unique orders, in scope)', sub: 'Warehouse admitted the mistake; cancelled / QC-rejected returns excluded', kind: 'countu',
+      conds: [['In scope', 'Yes'], ['WH input', 'WH accepted']], numfmt: '#,##0' },
+    { key: 'accepted_ratio', label: 'WFR accepted / orders', sub: '% of delivered orders', kind: 'ratio', num: 'accepted', den: 'orders', mult: 1, numfmt: '0.00%' },
+    { key: 'accepted_per_day', label: 'Accepted per day', sub: 'calendar days of the period', kind: 'perday', num: 'accepted', numfmt: '0.0' },
+    { key: 'accepted_pct', label: 'Accepted % of complaints', sub: '', kind: 'ratio', num: 'accepted', den: 'complaints', mult: 1, numfmt: '0.0%' }
+  ];
+}
+
+function colLetter_(i) {            // 0-based index -> A, B, ... AA
+  var s = '';
+  i += 1;
+  while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - m) / 26); }
+  return s;
+}
+
+/** Formulas of the month table (array rows x months). wHdr / dHdr = header rows of the raw tabs; firstRow = sheet row of the first body row (6). */
+function monthlyFormulas_(monthly, wHdr, dHdr, wTab, dTab, firstRow) {
+  var spec = monthlySpec_();
+  function ref(tab, hdr, name) {
+    var i = hdr.indexOf(name);
+    if (i < 0) throw new Error('column "' + name + '" missing in tab ' + tab);
+    var L = colLetter_(i);
+    return "'" + tab + "'!$" + L + ':$' + L;
+  }
+  var rowOf = {};
+  spec.forEach(function (r, i) { rowOf[r.key] = firstRow + i; });
+  return spec.map(function (r) {
+    return monthly.months.map(function (m, j) {
+      var c = colLetter_(j + 1);                     // month j sits in column B + j
+      var from = c + '$4', to = c + '$5';
+      if (r.kind === 'sum') {
+        var dc = ref(dTab, dHdr, 'Created date'), vc = ref(dTab, dHdr, 'Delivered orders');
+        return '=IFERROR(SUM(FILTER(' + vc + ',' + dc + '>=' + from + ',' + dc + '<=' + to + ')),0)';
+      }
+      if (r.kind === 'countu') {
+        var oc = ref(wTab, wHdr, 'Order ID'), cc = ref(wTab, wHdr, 'Created date');
+        var f = [cc + '>=' + from, cc + '<=' + to];
+        if (wHdr.indexOf('Live') >= 0) f.push(ref(wTab, wHdr, 'Live') + '<>"Dropped"');
+        r.conds.forEach(function (cd) { f.push(ref(wTab, wHdr, cd[0]) + '="' + cd[1] + '"'); });
+        return '=IFERROR(COUNTUNIQUE(FILTER(' + oc + ',' + f.join(',') + ')),0)';
+      }
+      if (r.kind === 'ratio') return '=IFERROR(' + c + rowOf[r.num] + '/' + c + rowOf[r.den] + (r.mult !== 1 ? '*' + r.mult : '') + ',0)';
+      if (r.kind === 'perday') return '=IFERROR(' + c + rowOf[r.num] + '/(DATEVALUE(' + to + ')-DATEVALUE(' + from + ')+1),0)';
+      throw new Error('unknown kind ' + r.kind);
+    });
+  });
+}
+
+/** Pure evaluator of the same spec (the test oracle for the formulas): wRows / dRows = raw data rows. Returns values[row][month]. */
+function monthlyEval_(monthly, wHdr, wRows, dHdr, dRows) {
+  var spec = monthlySpec_();
+  var W = {}, D = {};
+  wHdr.forEach(function (c, i) { W[c] = i; });
+  dHdr.forEach(function (c, i) { D[c] = i; });
+  var res = {};
+  spec.forEach(function (r) { res[r.key] = []; });
+  monthly.months.forEach(function (m, j) {
+    spec.forEach(function (r) {
+      var v;
+      if (r.kind === 'sum') {
+        v = 0;
+        dRows.forEach(function (x) { var d = isoDate_(x[D['Created date']]); if (d >= m.from && d <= m.to) v += Number(x[D['Delivered orders']]); });
+      } else if (r.kind === 'countu') {
+        var seen = {};
+        wRows.forEach(function (x) {
+          var d = isoDate_(x[W['Created date']]);
+          if (!(d >= m.from && d <= m.to)) return;
+          if (W['Live'] !== undefined && String(x[W['Live']]) === 'Dropped') return;
+          for (var i = 0; i < r.conds.length; i++) if (String(x[W[r.conds[i][0]]]) !== r.conds[i][1]) return;
+          seen[String(x[W['Order ID']])] = 1;
+        });
+        v = Object.keys(seen).length;
+      } else if (r.kind === 'ratio') {
+        var den = res[r.den][j];
+        v = den ? res[r.num][j] / den * r.mult : 0;
+      } else {
+        var days = (new Date(m.to + 'T00:00:00Z') - new Date(m.from + 'T00:00:00Z')) / 86400000 + 1;
+        v = res[r.num][j] / days;
+      }
+      res[r.key].push(v);
+    });
+  });
+  return res;
 }
 
 /** "Data through D" banner; STALE when D is more than STALE_DAYS behind today (IST). Pure string logic. */
@@ -133,6 +263,10 @@ function installDailyTrigger() {
   });
 }
 
+function tryJson_(url) {
+  try { return fetchJson_(url); } catch (e) { return null; }
+}
+
 function fetchJson_(url) {
   var res = UrlFetchApp.fetch(url + '?t=' + Date.now(), { muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) {
@@ -151,7 +285,7 @@ function sheet_(name) {
  * Key = the key columns joined; an export value replaces the cell unless it is blank; unknown columns are appended at the right;
  * rows are never removed. Sorted newest day first for readability (a sort is a re-order, not a delete). Returns the row count.
  */
-function upsertRaw_(tab, exp, arch, keyCols) {
+function upsertRaw_(tab, exp, arch, keyCols, markLive) {
   var sh = sheet_(tab);
   var existing = sh.getLastRow() > 0 ? sh.getDataRange().getValues() : [];
   var header = existing.length ? existing[0].map(String) : [];
@@ -159,6 +293,7 @@ function upsertRaw_(tab, exp, arch, keyCols) {
     if (!src) return;
     src.columns.forEach(function (c) { if (header.indexOf(c) < 0) header.push(c); });
   });
+  if (markLive && header.indexOf('Live') < 0) header.push('Live');
   var W = header.length;
   var rows = existing.slice(1).map(function (r) { var o = r.slice(0, W); while (o.length < W) o.push(''); return o; });
   var kix = keyCols.map(function (k) { return header.indexOf(k); });
@@ -177,14 +312,23 @@ function upsertRaw_(tab, exp, arch, keyCols) {
       if (!(k in index)) { index[k] = rows.length; rows.push(o); }
     });
   }
+  var liveKeys = {};
   exp.rows.forEach(function (r) {   // latest export: refresh in place or append
     var o = toRow(exp, r), k = keyOf(o);
+    liveKeys[k] = true;
     if (k in index) {
       var old = rows[index[k]];
       for (var i = 0; i < W; i++) if (o[i] !== '' && o[i] !== null) old[i] = o[i];
     } else { index[k] = rows.length; rows.push(o); }
   });
   var dcol = header.indexOf('Created date');
+  if (markLive) {      // Live: Yes = in the latest export | History = older than the export window | Dropped = inside the window but no longer in the export (its final reason changed)
+    var lcol = header.indexOf('Live');
+    rows.forEach(function (r) {
+      var k = keyOf(r);
+      r[lcol] = liveKeys[k] ? 'Yes' : (isoDate_(r[dcol]) < String(exp.window_start || '0000') ? 'History' : 'Dropped');
+    });
+  }
   rows.sort(function (a, b) {
     var x = isoDate_(a[dcol]), y = isoDate_(b[dcol]);
     if (x !== y) return x < y ? 1 : -1;
@@ -295,6 +439,8 @@ function computeView_(columns, rows, layout, cutoff, generatedAt, returnState, d
   columns.forEach(function (c, i) { col[c] = i; });
   var dcol = col['Created date'];
   var rcol = col['Return request'];
+  var lcol = col['Live'];            // raw tab column: 'Dropped' = inside the window but no longer in the latest export (its final reason changed) - not counted
+  rows = rows.filter(function (r) { return lcol === undefined || String(r[lcol]) !== 'Dropped'; });
   var kept = rows.filter(function (r) {
     return isoDate_(r[dcol]) <= cutoff && (!returnState || String(r[rcol]) === returnState);
   });

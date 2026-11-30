@@ -546,3 +546,17 @@ Tab 1 by design. Run the CSV download + merge each daily refresh (`refresh_all.p
 Owner decision (2026-11-27): a logged order whose return was cancelled by the customer or rejected at QC is NOT counted (same in-scope rule as everywhere). `wh_error_log.json` carries `scope: out` for
 those orders (derived from the complaint export; older orders from the Jun-Nov historic rebuild) and `wh_error_log.py` never writes verdicts for them. Aug check: 93 logged August orders = 69 already
 accepted + 6 real misses (added) + 12 out of scope (10 QC-rejected, 2 cancelled) + 3 dated July + 3 with no WFR complaint.
+
+### 2026-11-30 - expiry funnel rebuilt (L1 / L2 / L3..L5) and the month-on-month Summary table (owner)
+**Expiry funnel** (`pipeline/wfr_expiry.py`, inputs in `pipeline/WFR_RCA_inputs.md`): L1 = what the CUSTOMER received - Expired outright | Near expiry - read from the photo the customer shared (printed
+expiry vs delivery date), else the Zoho complaint text (`scan_expiry_text.py`), else the system allocation (flagged basis `system`); L2 = the standard WH split (accepted / rejected / no comment / not asked) under each L1
+and each leaf; L3..L5 = columns `WFR cut 2..4`. Expired: expired at allocation (DB expiry < order date) | invoice vs CX claim mismatch -> batch matches / differs -> multiple expiries in the system | single expiry
+(print differs) | older / other batch in circulation at PRX | batch not in inventory | unable to tell | claim matches allocation | unable to tell. Near expiry: claim matches allocation -> shelf life at delivery
+(<3 / 3-8 / 8+ months) | claim differs -> same batch breakdown | no batch/expiry evidence. The WFR tree is now nested (`wfr_rca.TREE`, `tree_paths`, `cmp_view_spec._cut_rows` recurses; tests `test_wfr_expiry.py`,
+`test_wfr_rca.py`). All 94 return-request expiry complaints of the 60-day window had their photos read (2026-11-30, ~200 images). Unpulled inputs read "Inputs pending" (gate); `refresh_all.py pending` lists them.
+**Month-on-month table** (Summary tab, ABOVE the 8x3 table): `build_monthly.py` -> `cmp_monthly.json` + `delivered_daily_export.json` (Python, website + test oracle); the Sheet writes the same table as FORMULAS
+(`Code.gs` `monthlySpec_` / `monthlyFormulas_`: SUM / COUNTUNIQUE(FILTER(...)) over the "WFR raw data" and new "Delivered raw" tabs), so it never goes stale and is traceable. Rows: delivered orders, WFR complaints
+(unique orders), complaints / orders %, per 1,000, per day, accepted (unique orders, in scope), accepted / orders %, per day, accepted % of complaints. `test_monthly_js.js` evaluates the generated formula strings
+over the raw tabs rebuilt from git and compares every cell with Python. Raw WFR tab has a new column `Live` (Yes = in the latest export | History = before the export window | Dropped = inside the window but no
+longer exported, its final return reason changed): Dropped rows are ignored by the formulas and by computeView_. History Jun 1 - Aug 25 was backfilled into `archive/*` from a sandbox rebuild
+(`backfill_hist_archive.py`, one-off); delivered counts Jun 1 - Jul 19 are in `zoho_raw90/ch_delivered_daily_hist.json` (pull query in the `build_monthly.py` docstring). Gate: delivered counts reach T-2.

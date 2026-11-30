@@ -85,9 +85,6 @@ def _rca_rows(add_row, typ, base, parent):
         add_row(key(k), r["label"], r["sub"], par, False, [tuple(c) for c in base] + [tuple(c) for c in where])
 
 
-C1, C2 = "WFR cut 1", "WFR cut 2"
-
-
 def _wh_split(add, key, parent_label, W):
     """Accepted / rejected / no comment / not asked-or-other: MECE over WH input (so accept-vs-reject pattern shows at every node)."""
     add(key + "_wa", "WH accepted", "of " + parent_label, key, False, W + [(WH, "in", [WH_ACC])])
@@ -98,17 +95,21 @@ def _wh_split(add, key, parent_label, W):
 
 
 def _cut_rows(add, t, TS, k):
-    """Root cause for EVERY in-scope complaint of the type (return requests + tickets): first cut, then reason, each with the WH split."""
+    """Root cause for EVERY in-scope complaint of the type (return requests + tickets): the nested cut tree of wfr_rca.TREE (up to 4 levels),
+    each node with the Warehouse split (accepted / rejected / no comment / not asked)."""
     root = k + "_rc"
     add(root, "Root cause (every in-scope complaint)", "return requests + Zoho tickets: first cut, then reason", k, False, TS)
-    for i, (c1, c2s) in enumerate(wfr_rca.TREE[t]):
-        k1, W1 = f"{root}{i}", TS + [(C1, "in", [c1])]
-        add(k1, c1, "of " + t, root, False, W1)
-        _wh_split(add, k1, c1, W1)
-        for j, c2 in enumerate(c2s):
-            k2, W2 = f"{k1}_{j}", W1 + [(C2, "in", [c2])]
-            add(k2, c2, "of " + c1, k1, False, W2)
-            _wh_split(add, k2, c2, W2)
+
+    def walk(nodes, parent_key, parent_label, W, depth):
+        for i, (label, kids) in enumerate(nodes):
+            key = f"{parent_key}{'_' if depth else ''}{i}"
+            Wn = W + [(wfr_rca.LEVEL_COLS[depth], "in", [label])]
+            add(key, label, "of " + parent_label, parent_key, False, Wn)
+            if depth == 0 or not kids:                 # L2 = the Warehouse split under each L1, and again on every leaf (middle nodes stay compact)
+                _wh_split(add, key, label, Wn)
+            walk(kids, key, label, Wn, depth + 1)
+
+    walk(wfr_rca.TREE[t], root, t, TS, 0)
 
 
 def wfr_layout():

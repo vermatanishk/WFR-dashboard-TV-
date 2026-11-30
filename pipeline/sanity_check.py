@@ -68,7 +68,8 @@ def main(cap):
     # a complaint row is accepted when ANY ticket of the case carries an admission, so the check is per order
     adm_orders = {str(v.get("order_id")) for t, v in wh.items() if v.get("verdict") == "admitted"}
     adm_orders |= {str(t["order_id"]) for t in js("data.json")["tickets"] if str(t["ticket_id"]) in adm}
-    notadm = sorted(str(r[C["Order ID"]]) for r in base_rows if str(r[C["Order ID"]]) not in adm_orders)
+    # rows accepted through the Warehouse error log (column "WH error log" = Yes) have no ticket verdict by design (section 7 tallies them)
+    notadm = sorted(str(r[C["Order ID"]]) for r in base_rows if str(r[C["Order ID"]]) not in adm_orders and r[C.get("WH error log", -1)] != "Yes")
     note("PASS" if not notadm else "FAIL", "2 WH accepted", f"{len(base_rows)} accepted complaint rows; {len(notadm)} orders without any 'admitted' ticket verdict {notadm[:5]}")
     ewrong = []
     hist = js("eod_history.json") if (HERE / "eod_history.json").exists() else {}

@@ -29,6 +29,7 @@ EXPORTS = {
     "cmp_swap_baseline_export": ("Order ID", "Complaint type"),
     "swap_export": ("Order ID", "Ticket ID"),
     "rca_export": ("Order ID", "Ticket ID"),
+    "delivered_daily_export": ("Created date",),     # daily delivered-order counts (the Summary tab's month table)
 }
 
 

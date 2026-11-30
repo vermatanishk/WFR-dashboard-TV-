@@ -28,23 +28,35 @@ C = {c: i for i, c in enumerate(e["columns"])}
 last = max(r[1] for r in e["rows"])
 from datetime import datetime, timedelta
 first = (datetime.strptime(last, "%Y-%m-%d") - timedelta(days=W.WINDOW_DAYS - 1)).strftime("%Y-%m-%d")
+LV = W.LEVEL_COLS
 for typ, tree in W.TREE.items():
     rows = [r for r in e["rows"] if r[C["Complaint type"]] == typ and r[C["In scope"]] == "Yes"]
-    allowed = {c1: set(c2s) | {""} for c1, c2s in tree}
-    wrong = [r[0] for r in rows if r[C["WFR cut 1"]] not in allowed or r[C["WFR cut 2"]] not in allowed.get(r[C["WFR cut 1"]], set())]
-    check(f"{typ}: every in-scope complaint sits in exactly one leaf of the tree", not wrong, str(wrong[:5]))
+    paths = set(W.tree_paths(tree))
+    def path(r):
+        p = tuple(r[C[c]] for c in LV)
+        while p and p[-1] == "":
+            p = p[:-1]
+        return p
+    wrong = [r[0] for r in rows if path(r) not in paths]
+    check(f"{typ}: every in-scope complaint sits on a node of the tree", not wrong, str(wrong[:5]))
     win = [r for r in rows if r[1] >= first]
-    pend = [r[0] for r in win if W.PENDING in (r[C["WFR cut 1"]], r[C["WFR cut 2"]])]
+    pend = [r[0] for r in win if W.PENDING in path(r)]
     check(f"{typ}: no 'Inputs pending' inside the 60-day window", not pend, f"{len(pend)} orders {pend[:6]}")
     old = [r for r in win if r[C["WFR cut 1"]] == W.OLD]
     check(f"{typ}: nothing in the window is marked 'older than window'", not old)
     out = [r for r in rows if r[1] < first and r[C["WFR cut 1"]] != W.OLD]
     check(f"{typ}: rows older than the window are marked as such", not out)
-    # cut 2 must split cut 1 completely whenever the tree defines one
-    for c1, c2s in tree:
-        if c2s:
-            sub = [r for r in rows if r[C["WFR cut 1"]] == c1]
-            check(f"{typ}/{c1[:30]}: second cut covers all", all(r[C["WFR cut 2"]] in c2s for r in sub))
+    # a node that has children must be fully split by them (no row stops half-way down the tree)
+    def kids_of(prefix):
+        node = tree
+        for lab in prefix:
+            node = next(k for l, k in node if l == lab)
+        return node
+    for pth in paths:
+        kids = kids_of(pth)
+        if kids:
+            sub = [r for r in rows if path(r)[:len(pth)] == pth]
+            check(f"{typ}/{' > '.join(x[:18] for x in pth)}: split completely", all(len(path(r)) > len(pth) and path(r)[len(pth)] in {l for l, _ in kids} for r in sub))
 oos = [r for r in e["rows"] if r[C["In scope"]] == "No" and r[C["WFR cut 1"]]]
 check("excluded (cancelled / rejected) complaints carry no cut", not oos)
 print(f"\n{bad} failure(s)")

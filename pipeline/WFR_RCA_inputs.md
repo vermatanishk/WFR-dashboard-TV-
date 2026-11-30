@@ -24,3 +24,15 @@ Wrong medicine cut 1: same active salt or same brand = Same family; else name lo
 Cut 2: bin sharing (same bin or rack, verified catalog candidate) > batch overlap (printed batch = allocated batch of the ordered SKU) > other.
 Missing qty cut 1: SKU missing (a line claims >= ordered qty) vs item missing (partial). Cut 2: pack quantity confusion (GRN qty = pack size x PO qty before the complaint, or
 catalog / MDM pack definition conflict) > single-vs-pack (item missing on a multipack SKU) > counting issue. Pick scans are never evidence.
+
+## Expiry funnel (owner, 2026-11-30) - `wfr_expiry.py`
+L1 what the customer received (expired outright / near expiry, from the customer's own photo or ticket text; system view only as a flagged fallback) -> L2 Warehouse split -> L3..L5 (columns `WFR cut 2..4`).
+Full tree and rules: the module docstring. Inputs, all incremental (append the order to `wfr_inputs_done.json`: `exp` = batch rows pulled, `exp_img` = complaint photos pulled AND read):
+| file | content |
+|---|---|
+| `wfr_exp_batches.json` | allocated batch rows of the complained SKU: batch, expiry, alloc_at, delivered_at, `inv_expiries` (distinct expiries of that batch in `mdm_warehouse_batch_inventory`) |
+| `exp_images_raw.json` + `rca_image_check.json` | return-item `image_urls` of the in-scope expiry complaints (reason LIKE '%xpir%', != RTO) -> `damage_images.py sheets exp_sheets exp_images_raw.json exp_orders_need_images.json` -> READ every sheet -> `idx|brand|strength|maker|batch|expiry|mrp|type|legibility|note` (exactly 10 fields) -> `merge_reads.py reads.txt order_list.json` (order_list = [{hash, order_id, drug_code_ordered}] from the sheets' order.json); also append the rows to `rca_return_images_raw.jsonl`. Read the printed batch and expiry of the COMPLAINED SKU; unreadable = empty, never inferred |
+| `exp_drug_names.json` | `mdm_master_drug_data.display_name` of the complained drug codes (matches a photo to the SKU) |
+| `exp_text_claims.json` | `scan_expiry_text.py`: expired / near / claimed expiry / claimed batch signals from the Zoho ticket text (never the text) |
+| `exp_batch_lookup.json` | for every batch the customer shows that was NOT allocated (`exp_lookup_pending.json` lists them): `{"<drug>|<NORMBATCH>": {exists, expiries, orders}}` from `mdm_warehouse_batch_inventory` + `marketplace_order_item_batches` (normalise: upper, strip non-alphanumerics) |
+Batch matching is exact after normalisation; a one-character OCR difference counts only when the printed expiry month equals the allocated one (batch codes carry year digits). Tests: `test_wfr_expiry.py`, `test_wfr_rca.py`.

@@ -670,7 +670,9 @@
     <div class="wfr-panel" id="t11">
       <div class="wfr-card">
         <div class="wfr-lb-title">Summary - complaints, tickets and Warehouse input</div>
-        <div class="wfr-footnote" id="cmp-sum-note" style="margin:6px 0 10px;"></div>
+        <div class="wfr-footnote" id="cmp-mon-note" style="margin:6px 0 10px;"></div>
+        <div class="wfr-scroll"><table class="wfr-table" id="cmp-mon-table"></table></div>
+        <div class="wfr-footnote" id="cmp-sum-note" style="margin:18px 0 10px;"></div>
         <div class="wfr-scroll"><table class="wfr-table" id="cmp-sum-table"></table></div>
         <div class="wfr-footnote" id="cmp-sum-foot" style="margin:10px 0 0;"></div>
       </div>
@@ -697,6 +699,7 @@ const CMP_WFR = __CMP_WFR_JSON__;
 const CMP_DMG = __CMP_DAMAGE_JSON__;
 const CMP_SWAP = __SWAP_TREND_JSON__;
 const CMP_SUM = __CMP_SUMMARY_JSON__;
+const CMP_MONTHLY = __CMP_MONTHLY_JSON__;
 const CMP_EXP = { 'cmp-wfr': __CMP_WFR_EXPORT_JSON__, 'cmp-dmg': __CMP_DAMAGE_EXPORT_JSON__, 'cmp-swap': __SWAP_EXPORT_JSON__ };
 const CMP_SPEC = { 'cmp-wfr': __CMP_WFR_SPEC_JSON__, 'cmp-dmg': __CMP_DAMAGE_SPEC_JSON__, 'cmp-swap': __SWAP_SPEC_JSON__ };
 const CATEGORIES = ["Missing/Wrong Qty", "Wrong Medicines", "Expiry Issue", "Damaged/Defective", "Switch Orders"];
@@ -1720,6 +1723,14 @@ function renderCmpTrend(pre, T) {
   if (el) el.addEventListener('change', () => renderCmpTrend(pre, T));
   renderCmpTrend(pre, T);
 });
+(function renderCmpMonthly() {
+  const t = document.getElementById('cmp-mon-table');
+  if (!t || !CMP_MONTHLY || !CMP_MONTHLY.rows) return;
+  document.getElementById('cmp-mon-note').textContent = `Month on month, one count per order, through ${CMP_MONTHLY.t2_cap_date} (T-2). The Google Sheet computes the same table with formulas over its raw-data tabs.`;
+  const hi = new Set(['complaints_ratio', 'accepted_ratio']);
+  t.innerHTML = `<thead><tr><th>Month</th>${CMP_MONTHLY.months.map(m => `<th class="num">${m.label}</th>`).join('')}</tr></thead><tbody>` +
+    CMP_MONTHLY.rows.map(r => `<tr${hi.has(r.key) ? ' style="background:#fff3cd;font-weight:600"' : ''}><td>${r.label}${r.sub ? `<div class="wfr-macro-sub">${r.sub}</div>` : ''}</td>${r.text.map(v => `<td class="num">${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+})();
 (function renderCmpSummary() {
   const t = document.getElementById('cmp-sum-table');
   if (!t || !CMP_SUM || !CMP_SUM.rows) return;

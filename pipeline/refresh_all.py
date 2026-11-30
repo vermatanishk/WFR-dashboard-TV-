@@ -84,6 +84,11 @@ def gates():
     unread = sum(1 for r in e["rows"] if r[e["columns"].index("Photo bucket")] == "Photo not read yet"
                  and r[e["columns"].index("Created date")] >= (t - timedelta(days=60)).isoformat())
     chk("damage photos read (last 60 days)", unread == 0, f"{unread} complaint rows still 'Photo not read yet'")
+    # month-on-month table: delivered counts must reach the same T-2 day as the complaints, else the ratios are wrong (build_monthly.py docstring has the pull query)
+    mo = js("cmp_monthly.json"); dd = js("delivered_daily_export.json")
+    last_del = max(r[0] for r in dd["rows"])
+    chk("delivered-orders counts reach T-2 (month table)", last_del >= mo["t2_cap_date"], f"delivered daily counts end {last_del}, complaints cap {mo['t2_cap_date']} - pull the missing days (build_monthly.py docstring) into zoho_raw90/ch_delivered_daily.json")
+    chk("cmp_monthly.json = complaint export day", mo["t2_cap_date"] == e["t2_cap_date"], f"{mo['t2_cap_date']} vs {e['t2_cap_date']}")
     # WFR root-cause cuts (owner 2026-11-27): every in-scope wrong-medicine / missing-qty / expiry complaint of the 60-day window analysed
     ci_ = e["columns"]
     pend_w = sorted({r[0] for r in e["rows"] if r[ci_.index("Created date")] >= (t - timedelta(days=61)).isoformat() and "Inputs pending" in (r[ci_.index("WFR cut 1")], r[ci_.index("WFR cut 2")])})
@@ -214,8 +219,11 @@ def pending():
     print("     (orders with no return request: fetch_swap_images.py <ticketNumber> pulls the Zoho ticket attachments)")
     print("0. Warehouse error log: download the Drive sheet 'Pan India errors sheets' (1uDa_W4mPkiWnr5y8xckobhbJ3fW_pvnFDfFPzxqdhHo; CSV export = live tab) with the Drive MCP,")
     print("     save it as a file and run `python3 wh_error_log.py <csv>` BEFORE `refresh_all.py build` (merge only adds; see wh_error_log.py docstring)")
+    elp = json.loads((RAW / "exp_lookup_pending.json").read_text()) if (RAW / "exp_lookup_pending.json").exists() else []
     n5 = sum(len(v) for v in wp.values())
     print(f"5. WFR root-cause inputs pending: {n5} complaints -> zoho_raw90/wfr_rca_pending.json  (by type; detail says what is missing)")
+    print(f"     expiry funnel: {len(elp)} claimed (drug, batch) lookups pending -> zoho_raw90/exp_lookup_pending.json (ClickHouse mdm_warehouse_batch_inventory + marketplace_order_item_batches -> exp_batch_lookup.json);")
+    print("       'complaint photos not pulled / read yet' = pull return-item image_urls, damage_images.py sheets <dir> <raw> <orders>, READ every sheet, merge_reads.py, append the orders to wfr_inputs_done.json exp_img (WFR_RCA_inputs.md)")
     print("     pull the inputs named in wfr_rca.py's docstring / WFR_RCA_inputs.md (ClickHouse MCP, repeat('x',N) pad + save_ch_result.py), UNION into the wfr_*.json files, append the orders to")
     print("     zoho_raw90/wfr_inputs_done.json (wm / mq / exp / wm_brands), read new complaint photos (rca_images.py + merge_reads.py), run scan_pack_text.py, then build_complaints.py + cmp_view_spec.py")
 
@@ -241,18 +249,22 @@ STEPS = [
     ("swap: view spec", ["python3", "swap_view_spec.py"]),
     ("WFR root cause: pack-pattern ticket scan (incremental)", ["python3", "scan_pack_text.py", "10"]),
     ("complaint baseline (pass 1)", ["python3", "build_complaints.py"]),
+    ("expiry funnel: customer claim from the Zoho ticket text (incremental)", ["python3", "scan_expiry_text.py"]),
     ("warehouse comments for new / provisional tickets", ["python3", "recheck_wh_comments.py", "--extra", "zoho_raw90/cmp_tickets_to_read.json"]),
     ("complaint baseline (pass 2, with verdicts)", ["python3", "build_complaints.py"]),
+    ("month-on-month table (delivered orders + WFR complaints / accepted per order)", ["python3", "build_monthly.py"]),
     ("views, specs, summary", ["python3", "cmp_view_spec.py"]),
     ("archive (append-only, old rows never dropped)", ["python3", "archive_exports.py"]),
     ("sanity check vs T-2 (informational; gates make it binding)", ["python3", "sanity_check.py", "--soft"]),
     ("website", ["python3", "build_html.py"]),
     ("tests: complaints", ["python3", "test_complaints.py"]),
     ("tests: WFR root cause", ["python3", "test_wfr_rca.py"]),
+    ("tests: expiry funnel", ["python3", "test_wfr_expiry.py"]),
     ("tests: JS evaluator wfr", ["node", "test_view_js.js", "wfr"]),
     ("tests: JS evaluator damage", ["node", "test_view_js.js", "damage"]),
     ("tests: JS evaluator swap", ["node", "test_view_js.js", "swap"]),
     ("tests: Google-Sheet upsert never deletes rows", ["node", "test_gsheet_upsert.js"]),
+    ("tests: month table formulas vs Python", ["node", "test_monthly_js.js"]),
     ("tests: warehouse-comment classifier", ["python3", "test_wh_comment_classifier.py"]),
     ("tests: RCA", ["python3", "test_rca.py"]),
     ("tests: RCA trend", ["python3", "test_rca_trend.py"]),

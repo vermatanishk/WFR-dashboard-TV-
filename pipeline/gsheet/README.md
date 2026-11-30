@@ -34,3 +34,8 @@ Row 1 of every view (and the Summary) says "Data through D" and turns red **STAL
 
 * **Public data.** The repo is public: the exports hold only IDs, dates, warehouse and bucket labels - no names, phones, addresses or WH comment text.
 * `raw.githubusercontent.com` caches ~5 minutes, so "Refresh now" right after a push can show the previous version.
+
+## 2026-11-30 additions
+- Summary tab: the month-on-month table at the top is FORMULAS over the raw tabs `WFR raw data` and `Delivered raw` (new tab, daily delivered-order counts; upsert only). After pasting the new Code.gs run
+  `refreshAll` once (it also adds the `Live` column to `WFR raw data` and the new `WFR cut 3` / `WFR cut 4` columns). Row 4/5 hold each month's start / end date (text, T-2 for the last month).
+- `Live` column: Yes / History / Dropped (see CLAUDE.md); rows marked Dropped are ignored.

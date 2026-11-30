@@ -53,13 +53,29 @@ WINDOW_DAYS = 60
 PENDING = "Inputs pending"
 
 COLS = ["WFR cut 1", "WFR cut 2", "WFR cut detail", "WFR cut basis"]
-# complaint type -> [(first cut, [second cut values])]; the funnel layout is generated from this
+LEVEL_COLS = ["WFR cut 1", "WFR cut 2", "WFR cut 3", "WFR cut 4"]       # tree level -> export column (L1, L3, L4, L5 of the expiry funnel)
+
+
+def _two(c1, c2s):
+    return (c1, [(c, []) for c in c2s])
+
+
+import wfr_expiry as _X
+# complaint type -> nested tree [(label, [(child label, [...]), ...]), ...]; the funnel layout and the tests are generated from this
 TREE = {
-    "Wrong medicine": [(WM_LASA, [WM_BIN, WM_BATCH, WM_OTH]), (WM_FAM, [WM_BIN, WM_BATCH, WM_OTH]), (WM_DIFF, [WM_BIN, WM_BATCH, WM_OTH]),
+    "Wrong medicine": [_two(WM_LASA, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_FAM, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_DIFF, [WM_BIN, WM_BATCH, WM_OTH]),
                        (WM_SAME, []), (WM_NL, []), (WM_NP, []), (PENDING, []), (OLD, [])],
-    "Missing / short qty": [(MQ_SKU, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (MQ_ITEM, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (OLD, [])],
-    "Expiry": [(EX_EXP, [EX_MULTI, EX_OTH]), (EX_NEAR, [EX_MULTI, EX_OTH]), (EX_OK, [EX_MULTI, EX_OTH]), (ND, []), (PENDING, []), (OLD, [])],
+    "Missing / short qty": [_two(MQ_SKU, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), _two(MQ_ITEM, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (OLD, [])],
+    "Expiry": _X.TREE,
 }
+
+
+def tree_paths(nodes, prefix=()):
+    """All (path) tuples of a nested tree, every node (not only leaves)."""
+    for label, kids in nodes:
+        yield prefix + (label,)
+        yield from tree_paths(kids, prefix + (label,))
+
 
 STOPSALT = {"tablets", "tablet", "capsules", "capsule", "solution", "cream", "gel", "oral", "release", "sustained", "extended", "delayed", "topical",
             "injection", "with", "and", "drops", "syrup", "powder", "lotion", "ointment", "sachet", "ophthalmic", "film", "coated", "chewable", "dispersible"}
@@ -295,8 +311,10 @@ def exp_complaint(inp, order, drugs):
 
 # ------------------------------------------------------------------------------------------------ entry point
 def analyse(complaints):
-    """complaints: [{order, type, drugs, has_return, ticket, wh, date}] -> {(order, type): [b1, b2, b3, basis]}"""
+    """complaints: [{order, type, drugs, has_return, ticket, wh, date}] -> {(order, type): [L1, L2, L3, L4, detail, basis]}
+    (columns WFR cut 1..4, detail, basis; wrong medicine / missing qty use two levels, the expiry funnel up to four)"""
     inp = Inputs()
+    xd = _X.Data()
     out = {}
     for c in complaints:
         t, o = c["type"], c["order"]
@@ -305,8 +323,9 @@ def analyse(complaints):
         elif t == "Missing / short qty":
             r = mq_complaint(inp, o, set(c["drugs"]), c["ticket"], c["wh"], c["date"])
         elif t == "Expiry":
-            r = exp_complaint(inp, o, set(c["drugs"]))
+            out[(o, t)] = _X.classify(xd, o, c["drugs"], c["ticket"], c["has_return"])
+            continue
         else:
             continue
-        out[(o, t)] = r
+        out[(o, t)] = [r[0], r[1], "", "", r[2], r[3]]
     return out
