@@ -155,7 +155,8 @@ def load_returns():
     first, end, gaps = coverage(files)
     if gaps:
         raise SystemExit(f"return pulls have gaps (re-pull these ranges): {gaps}")
-    today = datetime.now(IST).date().isoformat()
+    import asof
+    today = asof.today_ist().isoformat()
     if end < today and not os.environ.get("ALLOW_STALE"):
         raise SystemExit(f"STALE: return-request pulls cover only up to {end} (exclusive); today is {today}. Pull the missing days "
                          f"(pipeline/refresh_all.py plan) or set ALLOW_STALE=1 for an offline rebuild.")
@@ -191,7 +192,8 @@ def ret_state(lines):
 
 def main():
     gen = datetime.now(timezone.utc)
-    cap = (gen.astimezone(IST) - timedelta(days=2)).date().isoformat()          # T-2 for Warehouse comments
+    import asof
+    cap = (asof.gen_ist(gen) - timedelta(days=2)).date().isoformat()          # T-2 for Warehouse comments (WFR_DATA_THROUGH overrides the clock)
     store = json.loads((RAW / "cmp_zoho_tickets.json").read_text())
     tickets = [t for day in store["days"].values() for t in day]
     # UNION INTEGRITY (2026-11-20): the Zoho REST search silently skipped a few tickets (e.g. 268555, an admitted wrong-SKU ticket) that the
@@ -372,6 +374,8 @@ def main():
 
     # window: complaints raised from the first fully pulled return day; drop partial first day if needed
     end_day = max(x["created"][:10] for x in items)                      # last day the return pull covers completely
+    if asof.through():
+        end_day = min(end_day, asof.through().isoformat())
     rows = [r for r in rows if win_start <= r[1] <= end_day]
     rows.sort(key=lambda r: (r[1], r[0], r[2]))
     apply_wh_error_log(rows)

@@ -122,7 +122,8 @@ def main():
     all_days = sorted(set(delivered_daily.keys()) | set(raised_by_day.keys()))
 
     # T-2 cap: hold back the last 2 days, where WH hasn't had time to comment yet.
-    as_of = pull_date_ist(data["generated_at"])
+    import asof
+    as_of = asof.today_ist() if asof.through() else pull_date_ist(data["generated_at"])
     cutoff = (as_of - timedelta(days=T_MINUS_DAYS)).isoformat()
     days = [d for d in all_days if d <= cutoff]
     excluded_days = [d for d in all_days if d > cutoff]

@@ -34,7 +34,8 @@ def note(status, section, text):
 
 
 def ist_today():
-    return (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date()
+    import asof
+    return asof.today_ist()
 
 
 def main(cap):

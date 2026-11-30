@@ -23,7 +23,8 @@ data = json.loads((HERE / "data.json").read_text())
 wh = json.loads((HERE / "zoho_raw90/wh_text_check.json").read_text())
 chain_p = HERE / "zoho_raw90/eod_chain.json"
 chain = json.loads(chain_p.read_text()) if chain_p.exists() else {}
-for_date = sys.argv[1] if len(sys.argv) > 1 else (datetime.now(IST).date() - timedelta(days=2)).isoformat()
+import asof
+for_date = sys.argv[1] if len(sys.argv) > 1 else (asof.today_ist() - timedelta(days=2)).isoformat()
 
 
 def ist_day(created):

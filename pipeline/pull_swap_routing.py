@@ -17,10 +17,16 @@ def main():
     from pull_ticket_routing import fetch_routing
     tickets, _ = select_tickets()
     out = json.loads(OUT.read_text()) if OUT.exists() else {}
-    for tn in sorted(tickets):
+    # INCREMENTAL (2026-11-30): routing history of an older ticket does not change; re-fetch only tickets already stored if they are among the newest ~400
+    # ticket numbers (roughly the last 3 days, where a Dependency / tag is still being set) and always fetch tickets not stored yet.
+    newest = max(int(t) for t in tickets) if tickets else 0
+    todo = [tn for tn in sorted(tickets) if tn not in out or int(tn) > newest - 400]
+    for n, tn in enumerate(todo):
         res = fetch_routing(tn)
         if res:
             out[tn] = res
+        if n % 50 == 49:
+            OUT.write_text(json.dumps(out, separators=(",", ":")))     # checkpoint: a stopped run keeps its work
     OUT.write_text(json.dumps(out, separators=(",", ":")))
     print(len(out), "tickets")
 

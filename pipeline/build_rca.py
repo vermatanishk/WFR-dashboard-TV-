@@ -200,7 +200,8 @@ def main():
     rs_override = load("rca_return_state_override.json", {})   # order -> why: RTO-only returns are not complaint requests
 
     gen = datetime.strptime(data["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    cap = (gen.astimezone(IST) - timedelta(days=T_MINUS_DAYS)).date().isoformat()
+    import asof
+    cap = (asof.gen_ist(gen) - timedelta(days=T_MINUS_DAYS)).date().isoformat()
 
     rows = []
     # One row per order, first ticket wins - identical to the dashboard's dedupeByOrder(), so every RCA

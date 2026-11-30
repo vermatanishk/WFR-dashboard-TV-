@@ -30,7 +30,8 @@ CHUNK = 7
 
 
 def today():
-    return datetime.now(IST).date()
+    import asof
+    return asof.today_ist()
 
 
 def js(name):
@@ -242,7 +243,7 @@ STEPS = [
     ("RCA: item-missing tags", ["python3", "build_item_missing_tags.py"]),
     ("RCA: export (order-level rows)", ["python3", "build_rca_export.py"]),
     ("RCA: trend", ["python3", "build_rca_trend.py"]),
-    ("swap: ticket scan (never drops old tickets)", ["python3", "pull_swap_tickets.py"]),
+    ("swap: ticket scan (last 14 days, merged into the stored file; never drops old tickets)", ["python3", "pull_swap_tickets.py", "14"]),
     ("swap: ticket routing", ["python3", "pull_swap_routing.py"]),
     ("swap: warehouse verdicts of the swap tickets", ["python3", "read_swap_wh.py"]),
     ("swap: cases", ["python3", "build_swap.py"]),

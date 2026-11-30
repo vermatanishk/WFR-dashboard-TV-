@@ -560,3 +560,13 @@ and each leaf; L3..L5 = columns `WFR cut 2..4`. Expired: expired at allocation (
 over the raw tabs rebuilt from git and compares every cell with Python. Raw WFR tab has a new column `Live` (Yes = in the latest export | History = before the export window | Dropped = inside the window but no
 longer exported, its final return reason changed): Dropped rows are ignored by the formulas and by computeView_. History Jun 1 - Aug 25 was backfilled into `archive/*` from a sandbox rebuild
 (`backfill_hist_archive.py`, one-off); delivered counts Jun 1 - Jul 19 are in `zoho_raw90/ch_delivered_daily_hist.json` (pull query in the `build_monthly.py` docstring). Gate: delivered counts reach T-2.
+
+### 2026-11-30 - one "as of" for every layer, refresh through 27 Nov, and what a full run needs (owner: "update the refresh only till 27 Nov so all data is at the same level")
+- `WFR_DATA_THROUGH=YYYY-MM-DD` (`pipeline/asof.py`) makes every builder, gate and the sanity check behave as if the run happened on that day + 2 (T-2 = that day): complaints, Warehouse T-2, macro table, EOD, RCA, swap, month table. Unset = the real clock.
+  Example: `WFR_DATA_THROUGH=2026-11-27 python3 pipeline/refresh_all.py build` then `... gates` (all 25 gates green on 2026-11-30 at this cap). The expiry funnel (`test_wfr_expiry.py`, gate "WFR root-cause inputs complete") is part of the build.
+- Session work that a full run needed (all listed by `refresh_all.py pending`, every list must be 0): damage photos (`damage_images.py sheets|merge`), RCA / wrong-medicine photos + inputs (`wfr_wm_*`, `rca_order_lines.json`, brands in
+  `wfr_inputs_done.json`) AND the legacy RCA tab inputs for the same tickets (`rca_wrongmed_raw.jsonl` rows, `rca_expiry_raw.jsonl`, `rca_damaged_noncold.json` lines - Tab 6 still reads them), item-missing tags
+  (`python3 pipeline/item_tag_inputs.py` unions return lines + pack workbook + GRN rows into `rca_item_missing_*.json`; pull any order missing from `wfr_mq_lines.json` first), the swap residual (read the invoice order id, add the pair to
+  `swap_pairs_seed.json`, pull `swap_orders` / `swap_status_raw` / `swap_return_status`), expiry photos + batch lookups (WFR_RCA_inputs.md), delivered-order counts (build_monthly.py docstring), Warehouse error log CSV, EOD packer/manifester for admitted orders.
+- Made incremental so a run is not 90 min: `pull_swap_tickets.py 14` (last 14 days merged into the stored file) and `pull_swap_routing.py` (stored tickets are re-fetched only if among the newest ~400 numbers, checkpoints every 50).
+  Still slow (live Zoho API, ~1 ticket/s): `recheck_wh_comments.py --extra` (~1,200 provisional tickets, 20-45 min) - run it once per session, not twice.
