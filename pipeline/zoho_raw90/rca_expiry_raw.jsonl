@@ -68,3 +68,6 @@
 {"order_id": 4827842, "drug_code": 1839457, "reason": "diff batch and exp date ", "batches": ["085G067|2027-06-01"], "delivered_at": "2026-11-19 06:51:39Z"}
 {"order_id": 4893280, "drug_code": 1386172, "reason": "Incomplete Order", "batches": ["B042627513|2029-04-01", "B042527519|2028-10-01"], "delivered_at": "2026-11-23 07:20:06Z"}
 {"order_id": 4916110, "drug_code": 1108390, "reason": "Expired or Near Expiry Medicines", "batches": ["25S3GTA986|2027-08-01"], "delivered_at": "2026-11-27 07:37:11Z"}
+{"order_id": 4969449, "drug_code": 1376434, "reason": "Expired or Near Expiry Medicines", "batches": ["B.AI24007|2027-05-01"], "delivered_at": "2026-11-28T12:06:08Z"}
+{"order_id": 4924704, "drug_code": 1299995, "reason": "Expired or Near Expiry Medicines", "batches": ["C24L061|2027-04-01"], "delivered_at": "2026-11-25T15:47:51Z"}
+{"order_id": 4975349, "drug_code": 1832637, "reason": "Expired or Near Expiry Medicines", "batches": ["SPC260022|2027-12-31"], "delivered_at": "2026-11-28T11:25:33Z"}

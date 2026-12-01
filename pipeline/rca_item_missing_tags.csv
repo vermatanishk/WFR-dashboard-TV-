@@ -926,6 +926,7 @@ order_id,structure,flag_list,bucket,wh,ret,skus
 4864948,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Dermocalm Lotion 100ml
 4865000,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Funzi NM Cream 20gm
 4865719,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Telgard 40mg Tablet 10s
+4868294,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Telgard 40mg Tablet 10s
 4868500,Single,,Counting error - confirmed by WH,Accepted,Raised - In progress,Angiplat 2.5mg Capsule TR 30s
 4868969,Not identified,,Undetermined - SKU not identified,Rejected,Not raised,
 4869082,Not identified,,Undetermined - SKU not identified,Rejected,Not raised,
@@ -949,6 +950,7 @@ order_id,structure,flag_list,bucket,wh,ret,skus
 4884191,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Peptac 150mg Tablet 10s
 4885935,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Midoright 5mg Tablet 10s
 4888906,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Confidance X Tablet 60s
+4889358,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Restfine 10mg Tablet 10s; Altonil SR 10mg Tablet 15s
 4889824,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Levetafine 500mg Tablet 10s
 4891046,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Restfine 10mg Tablet 10s; Sterical K2 7 D3 Tablet 10s
 4891706,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Himalaya Tentex Forte Tablet 10s
@@ -956,6 +958,7 @@ order_id,structure,flag_list,bucket,wh,ret,skus
 4895391,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Pramipex 0.25mg Tablet 10s
 4896299,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Cetaphil Moisturising Lotion 100ml
 4897150,Single,,Counting error - confirmed by WH,Accepted,Raised - In progress,Zolbend Plus 6/400mg Tablet 1s
+4897895,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Lamez OD 200mg Tablet SR 10s
 4898345,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Clindinol TM 10/40mg Tablet 10s
 4898612,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Clindinol TM 10/40mg Tablet 10s
 4899507,Not identified,,Undetermined - SKU not identified,No decision,Not raised,
@@ -982,17 +985,27 @@ order_id,structure,flag_list,bucket,wh,ret,skus
 4919878,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Maxvida HPHF Orange Flavour Powder 400gm
 4919930,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Pexep 20 Tablet
 4920517,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Rivaright 20mg Tablet 14s
+4921836,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Tricaine S Suspension Mango Sugar Free
 4922295,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Salisia Se AD Shampoo 100ml; Cetaphil Gentle Skin Cleanser 118ml
 4922430,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Rovasday EZ 10/10mg Tablet 10s
 4923496,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Prucalopride 2mg Tablet 10s
 4924866,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Esopen 40mg Tablet 10s
+4925688,Not identified,,Undetermined - SKU not identified,Rejected,Not raised,
 4929176,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Citisure P 500/800mg Tablet 10s
+4930907,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Amoxyclav 625mg Tablet 10s; Montecip LC 5/10mg Tablet 10s
+4931916,Pack (multipack per mapping),mapping changes MDM pack qty,Pack qty confusion - catalog / MDM pack definition,Accepted,Raised - In progress,Movicol Paediatric 6.85gm Sachet Pack of 6X6.86gm
 4933660,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Levetafine 500mg Tablet 10s
+4937540,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Glycomet GP 2/500mg Tablet PR 15s
+4938425,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Nebquest 5mg Tablet 10s
+4939495,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Acarboz 50mg Tablet 10s
 4941718,Single,inward qty = pack-size x PO qty (before the order),Pack qty confusion - WH inward unit mismatch,Rejected,Raised - In progress,Ketorenal Preprob 45B Capsule 10s
 4942414,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Citisure P 500/800mg Tablet 10s
 4942753,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Gabatop 600mg Tablet 10s
 4943641,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Nicoind 5mg Tablet 10s
 4943953,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Clindinol TM 10/40mg Tablet 10s
 4945278,Single,,Counting error - confirmed by WH,Accepted,Raised - In progress,D Protin Chocolate Powder 500gm
+4945942,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Rosugard 20mg Tablet 10s
+4947345,Pack (multipack per mapping),mapping changes MDM pack qty,Pack qty confusion - catalog / MDM pack definition,Accepted,Raised - In progress,Hyperneb 7% Respules 7X4ml
 4947790,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Minocyclone 100mg Tablet 10s
 4953436,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",No decision,Raised - In progress,Dutanol 0.5mg Tablet 10s
+4957476,Single,,"Counting error - by elimination (no pack flag, WH did not accept)",Rejected,Raised - In progress,Provironum 25mg Tablet 10s
