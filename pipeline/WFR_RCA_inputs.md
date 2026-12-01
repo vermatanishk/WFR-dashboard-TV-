@@ -36,3 +36,13 @@ Full tree and rules: the module docstring. Inputs, all incremental (append the o
 | `exp_text_claims.json` | `scan_expiry_text.py`: expired / near / claimed expiry / claimed batch signals from the Zoho ticket text (never the text) |
 | `exp_batch_lookup.json` | for every batch the customer shows that was NOT allocated (`exp_lookup_pending.json` lists them): `{"<drug>|<NORMBATCH>": {exists, expiries, orders}}` from `mdm_warehouse_batch_inventory` + `marketplace_order_item_batches` (normalise: upper, strip non-alphanumerics) |
 Batch matching is exact after normalisation; a one-character OCR difference counts only when the printed expiry month equals the allocated one (batch codes carry year digits). Tests: `test_wfr_expiry.py`, `test_wfr_rca.py`.
+
+
+## Wrong medicine funnel (rebuilt 2026-12-01, owner)
+L1 = what the customer's image shows (ordered medicine exactly | same family / LASA | completely different | not clear / not readable; + no image, pending, older).
+L2 = Warehouse split under every L1 and leaf: accepted | rejected | batch not related to our inventory | footage not available | no comment | not asked / other / not due.
+The batch / footage rows come from the new export column `WH reason` (subtype of the best Warehouse verdict, `wh_text_check.json` `subtype`; "No special reason" = a verdict
+without subtype, "" = no verdict / not due / no ticket). L3 = structural pattern, first match: bin sharing > batch sharing > variant mix-up (family only) > repeat pair
+(same intended code -> received brand on 2+ orders of the window; computed in `wfr_rca.analyse`) > no correlation | not checkable. "Not checkable" = no verified catalog
+candidate for the received brand (needs a `wfr_wm_candidates.json` row whose name matches every strength read off the pack) or one of the two bin locations is missing -
+it is NOT folded into "no correlation". Other WH-split types (missing qty, expiry) still use the 4-row split.

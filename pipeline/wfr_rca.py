@@ -3,14 +3,16 @@ Root-cause analysis for EVERY in-scope WFR complaint (owner, 2026-11-27): the un
 the ticketed ones. Each complaint (order x type) gets  bucket 1 = the FIRST cut  and  bucket 2 = the SECOND cut (reason); the Warehouse
 outcome (accepted / rejected / no comment) is the complaint's own "WH input" column, so every cut is shown with its accept / reject pattern.
 
-WRONG MEDICINE  (needs the customer photo: the received SKU exists nowhere in the system - `is_extra_drug_item` is never set)
-  cut 1  intended SKU (ordered return-item SKU) vs actual SKU (read off the photo):
-         LASA           different brand, look-alike / sound-alike name (name similarity >= 0.70 or same consonant skeleton), different active salt
-         Same family    same brand (other strength / pack / form) OR the same active salt under another brand
-         Different      nothing in common
-         + coverage buckets: photo shows the ordered SKU | photo not legible / ordered SKU not photographed | no photo (ticket only)
-  cut 2  reason (LASA / same family / different only):  bin sharing (same bin or rack at the order's warehouse, only with a catalog candidate
-         that matches every strength read off the pack)  >  batch overlap (the batch printed on the received pack = the batch allocated to the ordered SKU)  >  other
+WRONG MEDICINE  (owner, 2026-12-01; needs the customer photo: the received SKU exists nowhere in the system - `is_extra_drug_item` is never set)
+  L1 (column WFR cut 1)  what the customer's image shows, intended SKU (ordered return-item SKU) vs received SKU (read off the photo):
+         the ordered medicine exactly | same family / LASA (same brand other strength/pack/form, same active salt, or look-alike / sound-alike
+         name: similarity >= 0.70 or same consonant skeleton) | completely different medicine | image not clear / not readable
+         + coverage buckets: no image (ticket only, no return request) | inputs pending | older than the window
+  L2     the Warehouse split under every L1 and leaf (cmp_view_spec): accepted | rejected | batch not related | footage not available | no comment | not asked / other
+  L3 (column WFR cut 2, same-family / different only), first match:  bin sharing (same bin / rack at the order's warehouse, needs a catalog candidate that
+         matches every strength read off the pack)  >  batch sharing (batch printed on the received pack = batch allocated to the ordered SKU)  >
+         variant mix-up (same brand, other strength / pack / form; family only)  >  repeat pair (same intended -> received SKU on 2+ orders of the window)
+         >  no correlation (bin, batch and pair were checkable and none matched)  |  not checkable (no verified catalog candidate / bin unknown)
 MISSING / SHORT QTY  (return-item quantities; a ticket-only complaint falls back to the ticket text, then a flagged default)
   cut 1  SKU missing (a line claims >= its ordered quantity = zero units sent) | Item missing (partial quantity)
   cut 2  pack quantity confusion (GRN inwarded in pack units: a GRN before the complaint with qty = pack size x open PO qty, or the catalog / MDM pack
@@ -36,13 +38,17 @@ from image_reads import reads_by_order
 HERE = Path(__file__).parent
 RAW = HERE / "zoho_raw90"
 
-WM_LASA = "LASA (look-alike / sound-alike)"
-WM_FAM = "Same family (same brand or same active salt)"
-WM_DIFF = "Completely different medicine"
-WM_SAME = "Photo shows the ordered SKU (complaint not supported)"
-WM_NL = "Photo not legible / ordered SKU not in photo"
-WM_NP = "No photo (ticket only, no return request)"
-WM_BIN, WM_BATCH, WM_OTH = "Bin sharing (same bin / rack)", "Batch overlap", "Other (no bin or batch link)"
+WM_FAM = "Image shows same family / LASA medicine"
+WM_DIFF = "Image shows a completely different medicine"
+WM_SAME = "Image shows the ordered medicine exactly"
+WM_NL = "Image not clear / not readable"
+WM_NP = "No image available (ticket only, no return request)"
+WM_BIN = "Bin sharing (intended and received SKU in the same bin / rack)"
+WM_BATCH = "Batch sharing (printed batch = allocated batch of the intended SKU)"
+WM_VAR = "Same brand, other strength / pack / form (variant mix-up)"
+WM_PAIR = "Repeat pair (same intended -> received SKU on 2+ orders)"
+WM_NOC = "No correlation found (bin, batch and repeat pair checked)"
+WM_UNCHK = "Not checkable (received SKU not matched to the catalog / bin unknown)"
 MQ_SKU, MQ_ITEM = "SKU missing (zero units sent)", "Item missing (partial quantity)"
 MQ_PACK, MQ_SINGLE, MQ_COUNT = "Pack quantity confusion (GRN / catalog)", "Single vs pack error (multipack SKU)", "Counting issue"
 EX_EXP, EX_NEAR, EX_OK = "Expired at allocation", "Near expiry at allocation (<= 6 months)", "Allocation correct (> 6 months), complaint raised"
@@ -63,8 +69,9 @@ def _two(c1, c2s):
 import wfr_expiry as _X
 # complaint type -> nested tree [(label, [(child label, [...]), ...]), ...]; the funnel layout and the tests are generated from this
 TREE = {
-    "Wrong medicine": [_two(WM_LASA, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_FAM, [WM_BIN, WM_BATCH, WM_OTH]), _two(WM_DIFF, [WM_BIN, WM_BATCH, WM_OTH]),
-                       (WM_SAME, []), (WM_NL, []), (WM_NP, []), (PENDING, []), (OLD, [])],
+    "Wrong medicine": [(WM_SAME, []), _two(WM_FAM, [WM_BIN, WM_BATCH, WM_VAR, WM_PAIR, WM_NOC, WM_UNCHK]),
+                       _two(WM_DIFF, [WM_BIN, WM_BATCH, WM_PAIR, WM_NOC, WM_UNCHK]),
+                       (WM_NL, []), (WM_NP, []), (PENDING, []), (OLD, [])],
     "Missing / short qty": [_two(MQ_SKU, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), _two(MQ_ITEM, [MQ_PACK, MQ_SINGLE, MQ_COUNT, ND, PENDING]), (PENDING, []), (OLD, [])],
     "Expiry": _X.TREE,
 }
@@ -160,17 +167,18 @@ def _received_products(inp, order):
 
 
 def wm_one(inp, order, drug, has_return):
+    """-> [L1, L3 pattern, detail, basis, pair]; pair = (intended drug code, received brand) when a foreign product is in the photo, else None."""
     o = inp.ordered.get((order, drug)) or {}
     oname = o.get("ordered_name") or ""
     prods = _received_products(inp, order)
     if not oname:
-        return [PENDING, "", "ordered SKU name missing", "none"]
+        return [PENDING, "", "ordered SKU name missing", "none", None]
     if not prods:
         if not has_return:
-            return [WM_NP, "", "", "none"]
+            return [WM_NP, "", "", "none", None]
         if inp.images.get(order) and not any(r.get("image_type") for r in inp.reads.get(order, [])):
-            return [PENDING, "", "photo not read yet", "none"]
-        return [WM_NL, "", "no legible product name on the photos", "photo"]
+            return [PENDING, "", "photo not read yet", "none", None]
+        return [WM_NL, "", "no legible product name on the photos", "photo", None]
     lines = [n for _, n in inp.lines.get(str(order), [])]
     foreign = []
     for p, r in prods:
@@ -181,47 +189,52 @@ def wm_one(inp, order, drug, has_return):
         f, fr = foreign[0]
         ftext = f + " " + (fr.get("strength") or "")
         if brand_token(f) not in inp.brands_done:
-            return [PENDING, "", "catalog candidates for received brand '" + brand_token(f) + "' not pulled yet", "none"]
+            return [PENDING, "", "catalog candidates for received brand '" + brand_token(f) + "' not pulled yet", "none", None]
         cands = [c for c in inp.cand.get(brand_token(f), []) if candidate_verified(ftext, c["name"])]
         c = cands[0] if cands else None
         fsalt = _salt_tokens((fr.get("strength") or "") + " " + " ".join(re.findall(r"\(([^)]*)\)", f))) | (_salt_tokens(c["salt"]) if c else set())
         shared = _salt_tokens(o.get("salt")) & fsalt
+        pair = (drug, brand_token(f))
         if shared:
-            b1, why = WM_FAM, "same active salt: " + ", ".join(sorted(shared)[:2])
+            b1, why = WM_FAM, "same family - same active salt: " + ", ".join(sorted(shared)[:2])
         elif lasa_like(oname, f):
-            b1, why = WM_LASA, f"{brand_token(oname)} / {brand_token(f)} look or sound alike"
+            b1, why = WM_FAM, f"LASA - {brand_token(oname)} / {brand_token(f)} look or sound alike"
         else:
             b1, why = WM_DIFF, "no shared salt, dissimilar name"
-        # cut 2: bin sharing > batch overlap > other
-        b2, b3 = WM_OTH, why
+        # L3 pattern, first match: bin sharing > batch sharing > (repeat pair, set in analyse) > no correlation | not checkable
+        br = None
         if c:
             locs = {l.split(":", 1)[0]: l.split(":", 1)[1] for l in (c.get("locs") or []) if ":" in l}
             br = bin_relation(o.get("ordered_loc"), locs.get(str(o.get("wh"))))
             if br[0] in ("picking_error", "picking_error_nearby"):
-                return [b1, WM_BIN, br[1], "likely"]
+                return [b1, WM_BIN, why + "; " + br[1], "likely", pair]
         norm = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())
         alloc = {norm(b) for b in (inp.batches.get((order, drug)) or {}).get("batches", [])}
         if fr.get("batch") and norm(fr["batch"]) in alloc:
-            return [b1, WM_BATCH, "printed batch " + fr["batch"] + " = allocated batch of the ordered SKU", "likely"]
-        return [b1, b2, b3 if c else why + "; no verified catalog candidate for the bin check", "likely"]
+            return [b1, WM_BATCH, why + "; printed batch " + fr["batch"] + " = allocated batch of the ordered SKU", "likely", pair]
+        if not c:
+            return [b1, WM_UNCHK, why + "; no verified catalog candidate for the bin check", "likely", pair]
+        if br[0] == "unknown":
+            return [b1, WM_UNCHK, why + "; " + br[1], "likely", pair]
+        return [b1, WM_NOC, why + "; bin: " + br[1], "likely", pair]
     if mine:
         full = max(mine, key=lambda x: len(x[0]))[0]
         rel = relation(oname, full)
         if rel == "same_brand_variant" and squash(oname) == squash(full):
             rel = "same_sku_consistent"
         if rel == "same_sku_consistent":
-            return [WM_SAME, "", "", "likely"]
-        return [WM_FAM, WM_OTH, "same brand, different strength / pack / form", "likely"]
-    return [WM_NL, "", "only other lines of the order are in the photo", "photo"]
+            return [WM_SAME, "", "", "likely", None]
+        return [WM_FAM, WM_VAR, "same brand, different strength / pack / form", "likely", None]
+    return [WM_NL, "", "only other lines of the order are in the photo", "photo", None]
 
 
 def wm_complaint(inp, order, drugs, has_return):
     if order not in inp.done["wm"]:
-        return [PENDING, "", "wrong-medicine inputs (ordered SKU / photo reads / batches) not pulled yet", "none"]
+        return [PENDING, "", "wrong-medicine inputs (ordered SKU / photo reads / batches) not pulled yet", "none", None]
     if not drugs:
-        return [WM_NP if not has_return else PENDING, "", "", "none"]
+        return [WM_NP if not has_return else PENDING, "", "", "none", None]
     res = [wm_one(inp, order, d, has_return) for d in drugs]
-    rank = {WM_LASA: 0, WM_FAM: 1, WM_DIFF: 2, WM_SAME: 3, WM_NL: 4, WM_NP: 5, PENDING: 6}
+    rank = {WM_FAM: 0, WM_DIFF: 1, WM_SAME: 2, WM_NL: 3, WM_NP: 4, PENDING: 5}
     return min(res, key=lambda r: rank.get(r[0], 9))
 
 
@@ -316,10 +329,13 @@ def analyse(complaints):
     inp = Inputs()
     xd = _X.Data()
     out = {}
+    wm_pair = {}
     for c in complaints:
         t, o = c["type"], c["order"]
         if t == "Wrong medicine":
             r = wm_complaint(inp, o, c["drugs"], c["has_return"])
+            if r[4]:
+                wm_pair[o] = r[4]
         elif t == "Missing / short qty":
             r = mq_complaint(inp, o, set(c["drugs"]), c["ticket"], c["wh"], c["date"])
         elif t == "Expiry":
@@ -328,4 +344,13 @@ def analyse(complaints):
         else:
             continue
         out[(o, t)] = [r[0], r[1], "", "", r[2], r[3]]
+    # wrong medicine, L3: the same intended -> received SKU pair on 2+ orders is a systematic pattern (weaker than a bin / batch link, stronger than none)
+    freq = defaultdict(set)
+    for o, pr in wm_pair.items():
+        freq[pr].add(o)
+    for o, pr in wm_pair.items():
+        v = out[(o, "Wrong medicine")]
+        if v[1] in (WM_NOC, WM_UNCHK) and len(freq[pr]) >= 2:
+            v[1] = WM_PAIR
+            v[4] += f"; the same pair (intended code {pr[0]} -> received '{pr[1]}') is on {len(freq[pr])} orders"
     return out

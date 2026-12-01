@@ -58,13 +58,16 @@ COLUMNS = ["Order ID", "Created date", "Complaint type", "Source", "Return reque
            "Ticket relation", "Ticket raised", "Ticket ID", "Ticket sub-disposition", "WH input", "Damage type", "Cold item",
            "Photo bucket", "Warehouse",
            "RCA read", "RCA investigation", "RCA no-decision reason", "RCA bucket 1", "RCA bucket 2", "RCA bucket 3", "RCA evidence basis",
-           "WFR cut 1", "WFR cut 2", "WFR cut detail", "WFR cut basis", "WH error log", "WFR cut 3", "WFR cut 4"]
+           "WFR cut 1", "WFR cut 2", "WFR cut detail", "WFR cut basis", "WH error log", "WFR cut 3", "WFR cut 4", "WH reason"]
 
 T_MATCH, T_OTHER, T_NONCMP, T_NONE = ("Filed under this complaint type", "Filed under another complaint type",
                                       "Filed as non-complaint (e.g. No longer needed)", "No ticket")
 SRC_BOTH, SRC_RET, SRC_TKT = "Return request + ticket", "Return request only", "Zoho ticket only"
 WH_ACC, WH_DEN, WH_OTH, WH_NONE, WH_DUE, WH_GAP, WH_NA = ("WH accepted", "WH denied", "WH other note", "No WH comment",
                                                           "Not due yet (T-2)", "Verdict not read (gap)", "No ticket")
+# "WH reason": what the Warehouse's non-admission comment says (subtype read by recheck_wh_comments.py); "" = no verdict / not due / not asked
+WHR_BATCH, WHR_FOOT, WHR_RNR, WHR_PLAIN = ("Batch not related to our inventory", "Footage not available", "Return not received at WH", "No special reason")
+WHR_LABEL = {"batch_not_in_inventory": WHR_BATCH, "footage_missing": WHR_FOOT, "return_not_received_at_wh": WHR_RNR}
 DMG_TEMP, DMG_PHYS = "Temperature complaint (cold chain)", "Physical damage"
 P_OTHER = "Return filed under another reason (photo not checked)"
 P_NA, P_UNREAD, P_NOFILE, P_TEMP = ("Photo not available (no return request)", "Photo not read yet", "No photo on file",
@@ -288,19 +291,20 @@ def main():
         state = ret_state(lines) if lines else ret_state(other) if other else R_NONE
         src = SRC_BOTH if lines and raised == "Yes" else SRC_RET if lines else SRC_TKT
         in_scope = "No" if state in (R_CAN, R_REJ) else "Yes"
-        wh = WH_NA
+        wh, whr = WH_NA, ""
         if raised == "Yes":                                              # best verdict across the attached tickets
-            best = None
+            best, best_t = None, None
             for t in chosen:
                 v = (wh_cache.get(t["ticket_id"]) or {}).get("verdict")
                 if v is not None and (best is None or rank.get(v, 0) > rank.get(best, 0)):
-                    best = v
+                    best, best_t = v, t
             if chosen[0]["created_time"][:10] > cap:
                 wh = WH_DUE
             elif best is None:
                 wh = WH_GAP
             else:
                 wh = {"admitted": WH_ACC, "denied": WH_DEN, "unrecognized": WH_OTH, "no_wh_comment": WH_NONE}[best]
+                whr = WHR_LABEL.get((wh_cache.get(best_t["ticket_id"]) or {}).get("subtype"), WHR_PLAIN)
         reasons = [x["reason"] for x in (lines or other)]
         reason = Counter(reasons).most_common(1)[0][0].strip() if reasons else ""
         dmg_type, pb = "", ""
@@ -324,7 +328,7 @@ def main():
         return [oid, created, typ, src, state, reason, in_scope, rel, raised,
                 chosen[0]["ticket_id"] if chosen else "", (chosen[0]["sub_disposition"] or "") if chosen else "",
                 wh, dmg_type, "Yes" if any(x["cold"] for x in lines) else "No", pb,
-                wh_name.get(ws, f"WH {ws}" if ws is not None else "Unknown")] + rca_vals + [""] * 4 + ["No", "", ""]
+                wh_name.get(ws, f"WH {ws}" if ws is not None else "Unknown")] + rca_vals + [""] * 4 + ["No", "", "", whr]
 
     # One real complaint must be ONE row: a ticket explains at most one return complaint, and a ticket that explains a
     # return complaint never also becomes a "ticket only" complaint.

@@ -57,6 +57,18 @@ for typ, tree in W.TREE.items():
         if kids:
             sub = [r for r in rows if path(r)[:len(pth)] == pth]
             check(f"{typ}/{' > '.join(x[:18] for x in pth)}: split completely", all(len(path(r)) > len(pth) and path(r)[len(pth)] in {l for l, _ in kids} for r in sub))
+# wrong medicine: the extended Warehouse split (accepted / rejected / batch not related / footage not available / no comment / not asked) is MECE
+import re as _re
+tr = {r["key"]: r for r in json.loads((HERE / "cmp_wfr_trend.json").read_text())["rows"]}
+split = 0
+for k, r in tr.items():
+    kids = [x for x in tr if _re.fullmatch(_re.escape(k) + r"_w[abdfno]", x)]
+    if kids and k.startswith("ty_Wrong medicine_rc"):
+        split += 1
+        check(f"WM WH split adds up: {r['label'][:50]}", sum(tr[x]["3mo"]["n"] for x in kids) == r["3mo"]["n"])
+check("WM WH split rows exist (batch / footage rows present)", split > 0 and any(x.endswith("_wb") for x in tr) and any(x.endswith("_wf") for x in tr))
+wr = [r for r in e["rows"] if r[C["Complaint type"]] == "Wrong medicine" and r[C["WFR cut 2"]] == W.WM_PAIR]
+check("repeat-pair rows really share a pair with another order", all("orders" in r[C["WFR cut detail"]] for r in wr))
 oos = [r for r in e["rows"] if r[C["In scope"]] == "No" and r[C["WFR cut 1"]]]
 check("excluded (cancelled / rejected) complaints carry no cut", not oos)
 print(f"\n{bad} failure(s)")

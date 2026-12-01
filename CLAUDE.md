@@ -570,3 +570,8 @@ longer exported, its final return reason changed): Dropped rows are ignored by t
   `swap_pairs_seed.json`, pull `swap_orders` / `swap_status_raw` / `swap_return_status`), expiry photos + batch lookups (WFR_RCA_inputs.md), delivered-order counts (build_monthly.py docstring), Warehouse error log CSV, EOD packer/manifester for admitted orders.
 - Made incremental so a run is not 90 min: `pull_swap_tickets.py 14` (last 14 days merged into the stored file) and `pull_swap_routing.py` (stored tickets are re-fetched only if among the newest ~400 numbers, checkpoints every 50).
   Still slow (live Zoho API, ~1 ticket/s): `recheck_wh_comments.py --extra` (~1,200 provisional tickets, 20-45 min) - run it once per session, not twice.
+
+### 2026-12-01 - wrong-medicine funnel rebuilt like the expiry one (owner)
+L1 image read (ordered exactly | same family / LASA | completely different | not clear) -> L2 Warehouse split incl. "batch not related" / "footage not available" (new export column
+`WH reason`, appended last in `build_complaints.COLUMNS`; `cmp_view_spec._wh_split(extended=True)` for wrong medicine only) -> L3 bin sharing > batch sharing > variant mix-up > repeat pair > no
+correlation | not checkable. Details in `pipeline/WFR_RCA_inputs.md`. Tests: `test_wfr_rca.py` (tree paths + L2 split adds up), `node pipeline/test_view_js.js wfr`.

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from build_complaints import (COLUMNS, DMG, DMG_PHYS, DMG_TEMP, EXP, MQ, MRP, P_NA, P_NOFILE, P_OTHER, P_TEMP, P_UNREAD, R_ACC, R_CAN, R_NONE,
                               R_REJ, SRC_BOTH, SRC_RET, SRC_TKT, T_MATCH, T_NONCMP, T_NONE, T_OTHER, TYPES, WFR_TYPES, WH_ACC,
-                              WH_DEN, WH_DUE, WH_GAP, WH_NA, WH_NONE, WH_OTH, WM)
+                              WH_DEN, WH_DUE, WH_GAP, WH_NA, WH_NONE, WH_OTH, WHR_BATCH, WHR_FOOT, WHR_PLAIN, WHR_RNR, WM)
 from damaged_buckets import BUCKETS
 import rca_view_spec as R
 import wfr_rca
@@ -85,13 +85,24 @@ def _rca_rows(add_row, typ, base, parent):
         add_row(key(k), r["label"], r["sub"], par, False, [tuple(c) for c in base] + [tuple(c) for c in where])
 
 
-def _wh_split(add, key, parent_label, W):
-    """Accepted / rejected / no comment / not asked-or-other: MECE over WH input (so accept-vs-reject pattern shows at every node)."""
+WHR = "WH reason"
+
+
+def _wh_split(add, key, parent_label, W, extended=False):
+    """Accepted / rejected / no comment / not asked-or-other: MECE over WH input (so accept-vs-reject pattern shows at every node).
+    extended (wrong medicine, owner 2026-12-01): the Warehouse's batch / footage replies get their own rows, taken out of rejected / other note."""
+    plain = [WHR_PLAIN, WHR_RNR, ""]
     add(key + "_wa", "WH accepted", "of " + parent_label, key, False, W + [(WH, "in", [WH_ACC])])
-    add(key + "_wd", "WH rejected (denied)", "of " + parent_label, key, False, W + [(WH, "in", [WH_DEN])])
+    add(key + "_wd", "WH rejected (denied)", "of " + parent_label, key, False,
+        W + [(WH, "in", [WH_DEN])] + ([(WHR, "in", plain)] if extended else []))
+    if extended:
+        add(key + "_wb", "WH: batch not related to our inventory", "Warehouse reply: the printed batch is not from our stock", key, False,
+            W + [(WH, "in", [WH_DEN, WH_OTH]), (WHR, "in", [WHR_BATCH])])
+        add(key + "_wf", "WH: footage not available", "Warehouse reply: packing footage not found", key, False,
+            W + [(WH, "in", [WH_DEN, WH_OTH]), (WHR, "in", [WHR_FOOT])])
     add(key + "_wn", "No WH comment", "ticketed, past T-2, Warehouse silent", key, False, W + [(WH, "in", [WH_NONE])])
     add(key + "_wo", "WH not asked / other note / not due", "no ticket, other note, T-2 window or unread", key, False,
-        W + [(WH, "in", [WH_OTH, WH_DUE, WH_GAP, WH_NA])])
+        W + [(WH, "in", [WH_OTH, WH_DUE, WH_GAP, WH_NA])] + ([(WHR, "in", plain)] if extended else []))
 
 
 def _cut_rows(add, t, TS, k):
@@ -99,6 +110,7 @@ def _cut_rows(add, t, TS, k):
     each node with the Warehouse split (accepted / rejected / no comment / not asked)."""
     root = k + "_rc"
     add(root, "Root cause (every in-scope complaint)", "return requests + Zoho tickets: first cut, then reason", k, False, TS)
+    ext = t == WM
 
     def walk(nodes, parent_key, parent_label, W, depth):
         for i, (label, kids) in enumerate(nodes):
@@ -106,7 +118,7 @@ def _cut_rows(add, t, TS, k):
             Wn = W + [(wfr_rca.LEVEL_COLS[depth], "in", [label])]
             add(key, label, "of " + parent_label, parent_key, False, Wn)
             if depth == 0 or not kids:                 # L2 = the Warehouse split under each L1, and again on every leaf (middle nodes stay compact)
-                _wh_split(add, key, label, Wn)
+                _wh_split(add, key, label, Wn, ext)
             walk(kids, key, label, Wn, depth + 1)
 
     walk(wfr_rca.TREE[t], root, t, TS, 0)
