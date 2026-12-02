@@ -1920,5 +1920,26 @@
    "Wrong Medicines": 1
   },
   "accepted_tickets": []
+ },
+ "2026-11-30": {
+  "total": 13,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 8,
+   "Wrong Medicines": 4,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "271953",
+    "order_id": 4958579,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "Nikhil-P_MUM",
+    "packer": "Nikhil-P_MUM",
+    "qc": "TinaG_MUM",
+    "manifester": "Gauravj_MUM"
+   }
+  ]
  }
 }
