@@ -1941,5 +1941,26 @@
     "manifester": "Gauravj_MUM"
    }
   ]
+ },
+ "2026-12-01": {
+  "total": 27,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 23,
+   "Wrong Medicines": 2,
+   "Expiry Issue": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "272133",
+    "order_id": 4982358,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Anusha_BLRWH",
+    "packer": "Supritha",
+    "qc": "Siddarth_BLRWH",
+    "manifester": "Nagesh"
+   }
+  ]
  }
 }
