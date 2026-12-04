@@ -1962,5 +1962,37 @@
     "manifester": "Nagesh"
    }
   ]
+ },
+ "2026-12-02": {
+  "total": 25,
+  "accepted": 2,
+  "by_category": {
+   "Wrong Medicines": 9,
+   "Damaged/Defective": 2,
+   "Missing/Wrong Qty": 11,
+   "Expiry Issue": 3
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "272318",
+    "order_id": 4949172,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": null,
+    "packer": "Mukund_BLRWH",
+    "qc": null,
+    "manifester": "Vasantha"
+   },
+   {
+    "ticket_id": "272330",
+    "order_id": 5010911,
+    "category": "Wrong Medicines",
+    "location": "Kolkata",
+    "picker": null,
+    "packer": "Trishna_KOL",
+    "qc": null,
+    "manifester": "Biswajitmondal_KOL"
+   }
+  ]
  }
 }

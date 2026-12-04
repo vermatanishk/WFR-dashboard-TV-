@@ -1,68 +1,58 @@
-# Known blockers in this container (2026-12-03 7pm scheduled run)
+# Known blockers in this container (2026-12-04 7pm scheduled run)
 
 ## This run: 22/28 gates green - ClickHouse + Zoho Desk MCP connectors only, REST still down
 
 Both connectors worked (ClickHouse org PlatinumRx, Zoho org 60026539570 via MCP). `pipeline/.zoho.env` is
 still absent in this container, so every REST-only script fails immediately. Used the Zoho Desk MCP
 fallback (searchTickets by ticketNumber -> internal id -> getTicketComments, full-thread read every time,
-paired by ticketNumber not position) for every ticket that needed a fresh Warehouse-comment verdict or a
-fresh ticket pull.
+paired by ticketNumber not position) for every ticket that needed a fresh Warehouse-comment verdict.
 
-Work done this run:
-- Pulled the 4 missing 7-day ClickHouse return chunks (2026-11-05..2026-12-03) for the complaint baseline ->
-  returns pull now covers 2026-08-26..2026-12-03 with no gaps.
-- Pulled core dataset ClickHouse chunk c17 (returns/pickers/QC + cold flags) for the 54 orders newly joined
-  by the fresh ticket pull below; added 3 new picker/QC user names.
-- Via Zoho Desk MCP: ingested Zoho tickets for 2026-11-30 (re-pull, was partial), 2026-12-01 (re-pull, was
-  partial) and 2026-12-02 (new) into `cmp_zoho_tickets.json` / `consolidated.json`.
-- Read full comment threads and cached verdicts for all 25 provisional (`no_wh_comment`/`unrecognized`)
-  tickets due for re-read (last 7 days): 1 denied, 1 unrecognized (footage-not-available), 23 confirmed
-  no_wh_comment.
-- Read full comment threads for the 30 core-dataset tickets newly past T-2 (2026-12-01): 25 denied
-  (standard template), 3 no_wh_comment, 1 unrecognized, **1 genuine admission** (ticket 272133 / order
-  4982358, "We have sent short qty to CX" - matches the short-qty admission phrase).
-- Closed the complaint-baseline's 3 "Verdict not read (gap)" tickets the same way: all 3 no_wh_comment.
-- `build_eod_auto.py` advanced EOD to T-2 (2026-12-01, 27 tickets, 1 accepted); pulled the one missing
-  packer/manifester pair from ClickHouse for the newly-accepted order (4982358).
-- Pulled delivered-order count for 2026-12-02 (ClickHouse) to keep the month table in step with the
-  complaint export's advancing cap.
-- Rebuilt (manually, in STEPS order, skipping every REST-only pull script since `.zoho.env` is absent):
-  `build_full_dataset.py`, `build_report.py`, `build_macro_trend.py`, `build_complaints.py` (run twice,
-  now 0 WH verdict gaps), `build_monthly.py`, `cmp_view_spec.py`, `archive_exports.py`, `sanity_check.py
-  --soft`, `build_html.py`.
-- Gates now green: core data.json, WH verdicts read + re-read, EOD T-2, returns-pull coverage, zoho ticket
-  pull, complaints/WFR/damage trend + summary, monthly table + delivered-orders T-2, RCA photos/tags (T-2
-  window), order-swap-complaint coverage, swap residual image-check, archive intact - 22/28 total.
-- Tests run clean: `test_wfr_expiry.py`, `test_wh_comment_classifier.py` (99/99), `test_rca.py`,
-  `test_rca_trend.py`, `node test_view_js.js wfr|damage|swap`, `node test_gsheet_upsert.js`,
-  `check_view_from_export.py`. Two tests fail for the SAME structural reasons as the gates below
-  (`test_complaints.py`: 42 unread damage photos; `test_wfr_rca.py`: 85 complaints with "Inputs pending"
-  wrong-medicine/missing-qty/expiry root-cause inputs) - not a regression, tracked by the gates themselves.
-  `node test_monthly_js.js` shows formula-vs-Python diffs on Nov and the brand-new partial Dec(1-2) month
-  (e.g. accepted Nov 48 vs 49, Dec accepted_pct 1.5% vs 0%) - not investigated this run (lean budget,
-  not a binding gate); flagging for a future run to root-cause, most likely in the Live/History/Dropped
-  reclassification of rows whose final return reason changed between runs, or a partial-month edge case
-  in the formula interpreter.
+Work done this run (kept lean per the daily-budget note - no full dumps, ClickHouse results written straight
+to files, no re-reads of large JSON):
+- Pulled the 4 missing 7-day ClickHouse return chunks (6 Nov - 4 Dec) for the complaint baseline -> returns
+  pull now covers 2026-08-26..2026-12-04 with no gaps.
+- Via Zoho Desk MCP: read full comment threads and cached verdicts for the 28 core-dataset tickets newly
+  past T-2 and the 4 provisional (`no_wh_comment`) tickets due for re-read (last 7 days) - 2 genuine new
+  admissions found (272330/order 5010911 "we have sent wrong sku", 272318/order 4949172 "we have sent
+  short qty"), the rest denied / no_wh_comment / unrecognized.
+- Closed the complaint-baseline's 5 "Verdict not read (gap)" tickets the same way (all no_wh_comment except
+  one `unrecognized` "it could be intransit damage" - 272323/order 5013818).
+- Pulled packer/manifester (ClickHouse `marketplace_order_status_log` status 52/64) for the 2 newly-admitted
+  orders and added them to `eod_chain.json`; `build_eod_auto.py` advanced EOD to T-2 (2026-12-02, 25
+  tickets, 2 accepted).
+- Pulled the ClickHouse delivered-order count query for 2026-11-24..2026-12-03 (10-day re-pull per the
+  `build_monthly.py` docstring, since a later cancel/RTO/lost event can remove a day-old count) to keep the
+  month table in step with the complaint export's advancing cap.
+- Rebuilt in order: `build_full_dataset.py`, `build_report.py`, `build_macro_trend.py`, `build_complaints.py`
+  (run twice, now 0 WH verdict gaps), `build_monthly.py`, `cmp_view_spec.py`, `archive_exports.py`,
+  `sanity_check.py --soft`, `build_html.py`.
+- Gates now green (22/28): core data.json, WH verdicts read + re-read, EOD T-2, returns-pull coverage, zoho
+  ticket pull, complaints/WFR/damage trend + summary + monthly table, delivered-orders T-2, RCA photos/tags
+  (T-2 window), order-swap-complaint coverage (72/72, closed the one gap from 2026-12-03 via the same MCP
+  verdict read), swap residual image-check, archive intact.
+- Tests run clean: `test_wh_comment_classifier.py` (99/99), `test_rca.py` (17/17), `test_rca_trend.py`,
+  `test_wfr_expiry.py` (0 failures), `node test_view_js.js wfr|damage|swap` (0 diffs across 20000+ cells),
+  `check_view_from_export.py` (0 mismatches/30132 cells). `test_wfr_rca.py` has 3 failures ("Inputs pending"
+  for 97 complaints) - same structural cause as the gate below, not a regression.
 
-Gates still red, same 3 structural causes as every recent run, plus their 2 downstream consequences:
+Gates still red, same 3 structural causes as every recent run, plus their downstream consequences:
 
 ## 1. cdn.platinumrx.in not in this environment's network allowlist (re-confirmed this run)
 
-`curl https://cdn.platinumrx.in/` -> no response through the agent proxy (no rule allows this host).
-Blocks every photo-read-dependent gate: 46 damage-tab complaint rows "Photo not read yet" (0 attempted - no
-point generating contact sheets that can't download), most of the 85 "WFR root-cause inputs pending"
-complaints (expiry/wrong-medicine photo reads). An unattended run cannot approve `update_environment` live -
-needs the owner to add the host once from an interactive session.
+`curl https://cdn.platinumrx.in/` -> CONNECT tunnel failed, 403 through the agent proxy (no rule allows
+this host). Blocks every photo-read-dependent gate: 60 damage-tab complaint rows "Photo not read yet", most
+of the 97 "WFR root-cause inputs pending" complaints (expiry/wrong-medicine photo reads). An unattended run
+cannot approve `update_environment` live - needs the owner to add the host once from an interactive session.
 
 ## 2. Zoho Desk REST credentials missing (`pipeline/.zoho.env`)
 
-Still absent. The MCP fallback covered this run's full WH-verdict backlog (58 tickets total: 25 provisional
-re-reads + 30 new T-2 tickets + 3 baseline gaps) and the ticket pull for 3 days fine, but does not scale to
-the full RCA/swap chain's REST-only scripts (`pull_dependency.py`, `pull_ticket_routing.py`,
-`pull_swap_tickets.py`, `pull_swap_routing.py`, `read_swap_wh.py`, `scan_pack_text.py`, `scan_expiry_text.py`,
-`wh_error_log.py`, `recheck_wh_comments.py --extra` for the 2976-ticket baseline re-read list) - not
-attempted this run to stay lean, so `swap_export`/`rca_export` stay stuck at 2026-11-28 (same as the last
-several runs).
+Still absent. The MCP fallback covered this run's full WH-verdict backlog (37 tickets: 28 new T-2 + 4
+provisional re-reads + 5 baseline gaps) fine, but does not scale to the full RCA/swap chain's REST-only
+scripts (`pull_dependency.py`, `pull_ticket_routing.py`, `pull_swap_tickets.py`, `pull_swap_routing.py`,
+`read_swap_wh.py`, `scan_pack_text.py`, `scan_expiry_text.py`, `wh_error_log.py`, `recheck_wh_comments.py
+--extra` for the ~3000-ticket baseline re-read list) - not attempted this run to stay lean (one run a day
+now, lean token budget), so `swap_export`/`rca_export` stay stuck at 2026-11-28 (same as the last several
+runs).
 
 ## 3. RCA item-missing pack-mapping workbook not in this container
 
@@ -71,8 +61,8 @@ all). Blocks the pack-quantity-confusion cut of the "Missing/short qty" WFR root
 
 ## Net result (`refresh_all.py gates`): 6 red
 
-- `damage photos read (last 60 days)` - 46 rows, blocked by #1.
-- `WFR root-cause inputs complete (60 days)` - 85 complaints, blocked by #1 and #3.
+- `damage photos read (last 60 days)` - 60 rows, blocked by #1.
+- `WFR root-cause inputs complete (60 days)` - 97 complaints, blocked by #1 and #3.
 - `order swap export` - through 2026-11-28, blocked by #2.
 - `RCA export (root-cause columns)` - through 2026-11-28, blocked by #2.
 - `Zoho Desk access` - blocked by #2 (this gate checks REST directly, not the MCP fallback).
