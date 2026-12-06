@@ -2025,5 +2025,37 @@
     "manifester": "Nagesh"
    }
   ]
+ },
+ "2026-12-04": {
+  "total": 23,
+  "accepted": 2,
+  "by_category": {
+   "Expiry Issue": 1,
+   "Wrong Medicines": 6,
+   "Damaged/Defective": 1,
+   "Missing/Wrong Qty": 15
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "272604",
+    "order_id": 5038214,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": "Sonali_DEL",
+    "packer": "Pammy_DEL",
+    "qc": "Shivani_DEL",
+    "manifester": "Kishan_DEL"
+   },
+   {
+    "ticket_id": "272631",
+    "order_id": 5022726,
+    "category": "Missing/Wrong Qty",
+    "location": "Lucknow",
+    "picker": "Prince_LKO",
+    "packer": "Shivam.J_LKO",
+    "qc": "Raj.V_LKO",
+    "manifester": "Vinod_LKO"
+   }
+  ]
  }
 }
