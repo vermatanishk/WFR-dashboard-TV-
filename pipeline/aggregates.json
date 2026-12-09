@@ -1,43 +1,43 @@
 {
-  "generated_at": "2026-12-08T13:45:24Z",
-  "sample_note": "Exhaustive pull of all mis-shipment tickets from the live Zoho Desk API for the trailing 90 days - 3080 tickets across 5 categories, not a sample. Location is computed live against ClickHouse for every order. Resolution (WH-Accepted / BOD / Considered BOD) is decided solely by the Warehouse team's own Zoho comment, never the ClickHouse remark. 'Considered BOD' = no confirmed Warehouse-comment verdict yet (no comment, or the comment matched neither the admission nor denial pattern), so it defaults to BOD rather than a confirmed WH-fault admission. Switch Orders found 0 tickets in this window. 102 tickets excluded: no Order ID set on the ticket in Zoho (source data-quality gap, not computable).",
-  "pull_window": "Last 90 days (2026-09-09 to 2026-12-08), exhaustive within that window",
+  "generated_at": "2026-12-09T13:52:46Z",
+  "sample_note": "Exhaustive pull of all mis-shipment tickets from the live Zoho Desk API for the trailing 90 days - 3177 tickets across 5 categories, not a sample. Location is computed live against ClickHouse for every order. Resolution (WH-Accepted / BOD / Considered BOD) is decided solely by the Warehouse team's own Zoho comment, never the ClickHouse remark. 'Considered BOD' = no confirmed Warehouse-comment verdict yet (no comment, or the comment matched neither the admission nor denial pattern), so it defaults to BOD rather than a confirmed WH-fault admission. Switch Orders found 0 tickets in this window. 111 tickets excluded: no Order ID set on the ticket in Zoho (source data-quality gap, not computable).",
+  "pull_window": "Last 90 days (2026-09-10 to 2026-12-09), exhaustive within that window",
   "tab1": {
-    "total_tickets": 2787,
-    "total_orders": 2787,
-    "total_returns": 2543,
-    "wh_accepted": 202,
-    "bod": 1965,
-    "considered_bod": 376,
-    "no_return_record": 244,
-    "accept_pct": 7.2,
+    "total_tickets": 2878,
+    "total_orders": 2878,
+    "total_returns": 2622,
+    "wh_accepted": 203,
+    "bod": 2000,
+    "considered_bod": 419,
+    "no_return_record": 256,
+    "accept_pct": 7.1,
     "reconciles": true,
     "by_category": [
       {
         "category": "Missing/Wrong Qty",
-        "total": 1943,
-        "pct_of_total": 69.7,
-        "accepted": 134,
-        "accept_pct": 6.9
+        "total": 2016,
+        "pct_of_total": 70.0,
+        "accepted": 135,
+        "accept_pct": 6.7
       },
       {
         "category": "Wrong Medicines",
-        "total": 564,
-        "pct_of_total": 20.2,
+        "total": 579,
+        "pct_of_total": 20.1,
         "accepted": 65,
-        "accept_pct": 11.5
+        "accept_pct": 11.2
       },
       {
         "category": "Expiry Issue",
         "total": 67,
-        "pct_of_total": 2.4,
+        "pct_of_total": 2.3,
         "accepted": 3,
         "accept_pct": 4.5
       },
       {
         "category": "Damaged/Defective",
-        "total": 213,
-        "pct_of_total": 7.6,
+        "total": 216,
+        "pct_of_total": 7.5,
         "accepted": 0,
         "accept_pct": 0.0
       },
@@ -53,51 +53,51 @@
   "tab2": [
     {
       "location": "Delhi",
-      "total": 794,
+      "total": 807,
       "accepted": 35,
-      "accept_pct": 4.4
+      "accept_pct": 4.3
     },
     {
       "location": "Bangalore",
-      "total": 658,
+      "total": 677,
       "accepted": 85,
-      "accept_pct": 12.9
+      "accept_pct": 12.6
     },
     {
       "location": "Mumbai",
-      "total": 337,
+      "total": 352,
       "accepted": 39,
-      "accept_pct": 11.6
+      "accept_pct": 11.1
     },
     {
       "location": "Kolkata",
-      "total": 315,
+      "total": 325,
       "accepted": 12,
-      "accept_pct": 3.8
+      "accept_pct": 3.7
     },
     {
       "location": "Lucknow",
-      "total": 266,
+      "total": 273,
       "accepted": 20,
-      "accept_pct": 7.5
+      "accept_pct": 7.3
     },
     {
       "location": "Unknown",
-      "total": 244,
+      "total": 256,
       "accepted": 0,
       "accept_pct": 0.0
     },
     {
       "location": "Patna WH",
-      "total": 88,
+      "total": 92,
       "accepted": 3,
-      "accept_pct": 3.4
+      "accept_pct": 3.3
     },
     {
       "location": "Hyderabad WH",
-      "total": 60,
-      "accepted": 7,
-      "accept_pct": 11.7
+      "total": 71,
+      "accepted": 8,
+      "accept_pct": 11.3
     },
     {
       "location": "Guwahati WH",

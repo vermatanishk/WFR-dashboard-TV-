@@ -2087,5 +2087,25 @@
    "Wrong Medicines": 3
   },
   "accepted_tickets": []
+ },
+ "2026-12-07": {
+  "total": 37,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 34,
+   "Wrong Medicines": 3
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "273059",
+    "order_id": 5083127,
+    "category": "Missing/Wrong Qty",
+    "location": "Hyderabad WH",
+    "picker": "Leelavathi_HYD",
+    "packer": "Sharanya_HYD",
+    "qc": "Leena_HYD",
+    "manifester": "Raviteja_HYD"
+   }
+  ]
  }
 }
