@@ -2107,5 +2107,36 @@
     "manifester": "Raviteja_HYD"
    }
   ]
+ },
+ "2026-12-08": {
+  "total": 34,
+  "accepted": 2,
+  "by_category": {
+   "Missing/Wrong Qty": 25,
+   "Wrong Medicines": 6,
+   "Damaged/Defective": 3
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "273181",
+    "order_id": 5064720,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": null,
+    "packer": "Veena_BLRWH",
+    "qc": null,
+    "manifester": "Nagesh"
+   },
+   {
+    "ticket_id": "273225",
+    "order_id": 5049212,
+    "category": "Missing/Wrong Qty",
+    "location": "Patna WH",
+    "picker": null,
+    "packer": "Ayush_PAT",
+    "qc": null,
+    "manifester": "Radha_PAT"
+   }
+  ]
  }
 }
