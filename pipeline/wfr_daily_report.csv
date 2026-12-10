@@ -1,4 +1,4 @@
-WFR Daily Report,2026-12-09T13:52:46Z
+WFR Daily Report,2026-12-10T13:46:49Z
 
 Ticket ID,Order ID,Category,Location,Created Time,Resolution,Reason,Picker,QC Checker
 251426,3324045,Wrong Medicines,Lucknow,2026-08-07T14:32:23.000,Considered BOD,No Warehouse-team Zoho comment on this ticket - treated as BOD by default (unconfirmed resolution),-,-
@@ -2826,39 +2826,39 @@ Ticket ID,Order ID,Category,Location,Created Time,Resolution,Reason,Picker,QC Ch
 273112,5069476,Missing/Wrong Qty,Hyderabad WH,2026-12-07T12:31:02.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273113,5045832,Missing/Wrong Qty,Mumbai,2026-12-07T12:35:12.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273149,5083812,Missing/Wrong Qty,Mumbai,2026-12-07T20:29:31.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
-273180,5079956,Missing/Wrong Qty,Delhi,2026-12-08T05:35:46.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273181,5064720,Missing/Wrong Qty,Bangalore,2026-12-08T05:40:06.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273182,5038401,Missing/Wrong Qty,Delhi,2026-12-08T05:44:36.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273185,4915285,Wrong Medicines,Delhi,2026-12-08T05:47:22.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273187,5065615,Missing/Wrong Qty,Bangalore,2026-12-08T05:49:16.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273189,5082047,Missing/Wrong Qty,Delhi,2026-12-08T05:51:41.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273192,5070051,Wrong Medicines,Kolkata,2026-12-08T06:05:43.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273217,5089093,Missing/Wrong Qty,Bangalore,2026-12-08T07:36:25.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273218,5070045,Missing/Wrong Qty,Bangalore,2026-12-08T07:41:33.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273220,5077901,Missing/Wrong Qty,Lucknow,2026-12-08T07:48:16.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273223,5028749,Missing/Wrong Qty,Bangalore,2026-12-08T07:58:26.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273224,5100120,Damaged/Defective,Mumbai,2026-12-08T07:59:04.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273225,5049212,Missing/Wrong Qty,Patna WH,2026-12-08T08:01:19.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273226,4963801,Wrong Medicines,Kolkata,2026-12-08T08:06:15.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
+273180,5079956,Missing/Wrong Qty,Delhi,2026-12-08T05:35:46.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273181,5064720,Missing/Wrong Qty,Bangalore,2026-12-08T05:40:06.000,WH Accepted,"Warehouse-team Zoho comment is a genuine admission: ""We have sent short qty to CX Mahiboob bee""",Aravind_BLRWH / Kavana_BLRWH,Kaveri_BLRWH
+273182,5038401,Missing/Wrong Qty,Delhi,2026-12-08T05:44:36.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273185,4915285,Wrong Medicines,Delhi,2026-12-08T05:47:22.000,Considered BOD,"Warehouse-team Zoho comment matched no known admission/denial pattern - needs manual review: ""None"" - treated as BOD by default (unconfirmed resolution)",-,-
+273187,5065615,Missing/Wrong Qty,Bangalore,2026-12-08T05:49:16.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273189,5082047,Missing/Wrong Qty,Delhi,2026-12-08T05:51:41.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273192,5070051,Wrong Medicines,Kolkata,2026-12-08T06:05:43.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273217,5089093,Missing/Wrong Qty,Bangalore,2026-12-08T07:36:25.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273218,5070045,Missing/Wrong Qty,Bangalore,2026-12-08T07:41:33.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273220,5077901,Missing/Wrong Qty,Lucknow,2026-12-08T07:48:16.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273223,5028749,Missing/Wrong Qty,Bangalore,2026-12-08T07:58:26.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273224,5100120,Damaged/Defective,Mumbai,2026-12-08T07:59:04.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273225,5049212,Missing/Wrong Qty,Patna WH,2026-12-08T08:01:19.000,WH Accepted,"Warehouse-team Zoho comment is a genuine admission: ""We have sent short qty to CX Mahiboob bee""",Gautam_Pat,Ankit_PAT
+273226,4963801,Wrong Medicines,Kolkata,2026-12-08T08:06:15.000,Considered BOD,No Warehouse-team Zoho comment on this ticket - treated as BOD by default (unconfirmed resolution),-,-
 273227,5095119,Damaged/Defective,Unknown,2026-12-08T08:07:57.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
-273234,5022594,Damaged/Defective,Kolkata,2026-12-08T08:31:38.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273247,5004132,Missing/Wrong Qty,Kolkata,2026-12-08T09:14:35.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273257,5063390,Missing/Wrong Qty,Hyderabad WH,2026-12-08T10:01:22.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273269,5081313,Missing/Wrong Qty,Delhi,2026-12-08T10:38:02.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273270,5062495,Missing/Wrong Qty,Delhi,2026-12-08T10:39:32.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273272,5049327,Missing/Wrong Qty,Kolkata,2026-12-08T10:40:53.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273274,5073702,Missing/Wrong Qty,Mumbai,2026-12-08T10:50:15.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273276,5059928,Missing/Wrong Qty,Lucknow,2026-12-08T10:54:39.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273277,5069360,Missing/Wrong Qty,Bangalore,2026-12-08T10:55:55.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
+273234,5022594,Damaged/Defective,Kolkata,2026-12-08T08:31:38.000,Considered BOD,No Warehouse-team Zoho comment on this ticket - treated as BOD by default (unconfirmed resolution),-,-
+273247,5004132,Missing/Wrong Qty,Kolkata,2026-12-08T09:14:35.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273257,5063390,Missing/Wrong Qty,Hyderabad WH,2026-12-08T10:01:22.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273269,5081313,Missing/Wrong Qty,Delhi,2026-12-08T10:38:02.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273270,5062495,Missing/Wrong Qty,Delhi,2026-12-08T10:39:32.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273272,5049327,Missing/Wrong Qty,Kolkata,2026-12-08T10:40:53.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273274,5073702,Missing/Wrong Qty,Mumbai,2026-12-08T10:50:15.000,Considered BOD,"Warehouse-team Zoho comment matched no known admission/denial pattern - needs manual review: ""None"" - treated as BOD by default (unconfirmed resolution)",-,-
+273276,5059928,Missing/Wrong Qty,Lucknow,2026-12-08T10:54:39.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273277,5069360,Missing/Wrong Qty,Bangalore,2026-12-08T10:55:55.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273284,5090656,Missing/Wrong Qty,Unknown,2026-12-08T11:29:39.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
-273288,5094960,Wrong Medicines,Mumbai,2026-12-08T11:37:44.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273290,5030683,Missing/Wrong Qty,Bangalore,2026-12-08T11:54:24.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273294,5002012,Missing/Wrong Qty,Delhi,2026-12-08T12:16:07.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
-273295,5085374,Missing/Wrong Qty,Delhi,2026-12-08T12:18:46.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
+273288,5094960,Wrong Medicines,Mumbai,2026-12-08T11:37:44.000,Considered BOD,No Warehouse-team Zoho comment on this ticket - treated as BOD by default (unconfirmed resolution),-,-
+273290,5030683,Missing/Wrong Qty,Bangalore,2026-12-08T11:54:24.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273294,5002012,Missing/Wrong Qty,Delhi,2026-12-08T12:16:07.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
+273295,5085374,Missing/Wrong Qty,Delhi,2026-12-08T12:18:46.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273296,5096250,Wrong Medicines,Unknown,2026-12-08T12:22:26.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
-273314,5058421,Missing/Wrong Qty,Mumbai,2026-12-08T13:54:07.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
+273314,5058421,Missing/Wrong Qty,Mumbai,2026-12-08T13:54:07.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273326,5006030,Wrong Medicines,Unknown,2026-12-08T15:12:11.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
-273336,5105470,Missing/Wrong Qty,Hyderabad WH,2026-12-08T15:54:29.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
+273336,5105470,Missing/Wrong Qty,Hyderabad WH,2026-12-08T15:54:29.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 273367,5055000,Missing/Wrong Qty,Unknown,2026-12-09T03:49:26.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
 273375,5069557,Missing/Wrong Qty,Unknown,2026-12-09T04:20:36.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
 273390,5033147,Missing/Wrong Qty,Bangalore,2026-12-09T05:21:36.000,Considered BOD,Not yet checked against a Warehouse-team Zoho comment - treated as BOD by default (unconfirmed resolution),-,-
@@ -2883,8 +2883,8 @@ Ticket ID,Order ID,Category,Location,Created Time,Resolution,Reason,Picker,QC Ch
 Summary
 Total tickets raised,2878
 Total refunds/returns issued,2622
-WH Accepted,203
-BOD,2000
-Considered BOD,419
+WH Accepted,205
+BOD,2022
+Considered BOD,395
 No return record (excluded from refund total),256
 Reconciles (WH Accepted + BOD + Considered BOD == Total refunds/returns),Yes

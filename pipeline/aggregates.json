@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T13:52:46Z",
+  "generated_at": "2026-12-10T13:46:49Z",
   "sample_note": "Exhaustive pull of all mis-shipment tickets from the live Zoho Desk API for the trailing 90 days - 3177 tickets across 5 categories, not a sample. Location is computed live against ClickHouse for every order. Resolution (WH-Accepted / BOD / Considered BOD) is decided solely by the Warehouse team's own Zoho comment, never the ClickHouse remark. 'Considered BOD' = no confirmed Warehouse-comment verdict yet (no comment, or the comment matched neither the admission nor denial pattern), so it defaults to BOD rather than a confirmed WH-fault admission. Switch Orders found 0 tickets in this window. 111 tickets excluded: no Order ID set on the ticket in Zoho (source data-quality gap, not computable).",
-  "pull_window": "Last 90 days (2026-09-10 to 2026-12-09), exhaustive within that window",
+  "pull_window": "Last 90 days (2026-09-11 to 2026-12-10), exhaustive within that window",
   "tab1": {
     "total_tickets": 2878,
     "total_orders": 2878,
     "total_returns": 2622,
-    "wh_accepted": 203,
-    "bod": 2000,
-    "considered_bod": 419,
+    "wh_accepted": 205,
+    "bod": 2022,
+    "considered_bod": 395,
     "no_return_record": 256,
     "accept_pct": 7.1,
     "reconciles": true,
@@ -17,8 +17,8 @@
         "category": "Missing/Wrong Qty",
         "total": 2016,
         "pct_of_total": 70.0,
-        "accepted": 135,
-        "accept_pct": 6.7
+        "accepted": 137,
+        "accept_pct": 6.8
       },
       {
         "category": "Wrong Medicines",
@@ -60,8 +60,8 @@
     {
       "location": "Bangalore",
       "total": 677,
-      "accepted": 85,
-      "accept_pct": 12.6
+      "accepted": 86,
+      "accept_pct": 12.7
     },
     {
       "location": "Mumbai",
@@ -90,8 +90,8 @@
     {
       "location": "Patna WH",
       "total": 92,
-      "accepted": 3,
-      "accept_pct": 3.3
+      "accepted": 4,
+      "accept_pct": 4.3
     },
     {
       "location": "Hyderabad WH",
