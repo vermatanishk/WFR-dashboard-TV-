@@ -2122,9 +2122,9 @@
     "order_id": 5064720,
     "category": "Missing/Wrong Qty",
     "location": "Bangalore",
-    "picker": null,
+    "picker": "Aravind_BLRWH / Kavana_BLRWH",
     "packer": "Veena_BLRWH",
-    "qc": null,
+    "qc": "Kaveri_BLRWH",
     "manifester": "Nagesh"
    },
    {
@@ -2132,9 +2132,9 @@
     "order_id": 5049212,
     "category": "Missing/Wrong Qty",
     "location": "Patna WH",
-    "picker": null,
+    "picker": "Gautam_Pat",
     "packer": "Ayush_PAT",
-    "qc": null,
+    "qc": "Ankit_PAT",
     "manifester": "Radha_PAT"
    }
   ]
