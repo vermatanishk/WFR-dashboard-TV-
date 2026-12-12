@@ -2147,5 +2147,35 @@
    "Wrong Medicines": 6
   },
   "accepted_tickets": []
+ },
+ "2026-12-10": {
+  "total": 27,
+  "accepted": 2,
+  "by_category": {
+   "Wrong Medicines": 7,
+   "Missing/Wrong Qty": 20
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "273637",
+    "order_id": 5131856,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "VishalS_MUM",
+    "packer": "SakshiH_MUM",
+    "qc": "Sanika-A_MUM",
+    "manifester": "Gauravj_MUM"
+   },
+   {
+    "ticket_id": "273648",
+    "order_id": 5116059,
+    "category": "Wrong Medicines",
+    "location": "Kolkata",
+    "picker": "Bisal_KOL",
+    "packer": "Pradip_KOL",
+    "qc": "Aditya_KOL",
+    "manifester": "Akashmondal@gmail.com"
+   }
+  ]
  }
 }
