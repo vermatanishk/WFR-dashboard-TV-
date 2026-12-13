@@ -1,1 +1,64 @@
-{"week_start": "2026-11-02", "week_end": "2026-11-08", "generated_at": "2026-11-08T13:55:00Z", "methodology": "WH-attributable FDR (RFD-Adherence breach rate): a breach is WH-attributable only if it is not explained by a procurement delay (first stock-order >=20min after order creation) or a doctor-approval delay (>30min from pending to approved). Eligible orders are those with a recorded first_pickup_at in the week, scoped by the same order_scope filter as the orders-volume query (status exclusions + test-user exclusion).", "by_warehouse": {"Delhi": {"eligible_orders": 12116, "overall_breach": 207, "wh_breach": 52, "overall_breach_pct": 1.708, "wh_breach_pct": 0.429}, "Bangalore": {"eligible_orders": 8220, "overall_breach": 105, "wh_breach": 8, "overall_breach_pct": 1.277, "wh_breach_pct": 0.097}, "Mumbai": {"eligible_orders": 7017, "overall_breach": 297, "wh_breach": 14, "overall_breach_pct": 4.233, "wh_breach_pct": 0.2}, "Kolkata": {"eligible_orders": 6486, "overall_breach": 113, "wh_breach": 14, "overall_breach_pct": 1.742, "wh_breach_pct": 0.216}, "Lucknow": {"eligible_orders": 3829, "overall_breach": 56, "wh_breach": 2, "overall_breach_pct": 1.463, "wh_breach_pct": 0.052}, "Hyderabad WH": {"eligible_orders": 3346, "overall_breach": 4, "wh_breach": 1, "overall_breach_pct": 0.12, "wh_breach_pct": 0.03}, "Patna WH": {"eligible_orders": 2476, "overall_breach": 39, "wh_breach": 29, "overall_breach_pct": 1.575, "wh_breach_pct": 1.171}, "Guwahati WH": {"eligible_orders": 1884, "overall_breach": 1, "wh_breach": 0, "overall_breach_pct": 0.053, "wh_breach_pct": 0.0}, "DocPharma": {"eligible_orders": 87, "overall_breach": 0, "wh_breach": 0, "overall_breach_pct": 0.0, "wh_breach_pct": 0.0}}}
+{
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "generated_at": "2026-12-13T13:41:59Z",
+  "methodology": "WH-attributable FDR (RFD-Adherence breach rate): a breach is WH-attributable only if it is not explained by a procurement delay (first stock-order >=20min after order creation) or a doctor-approval delay (>30min from pending to approved). Eligible orders are those with a recorded first_pickup_at in the week, scoped by the same order_scope filter as the orders-volume query (status exclusions + test-user exclusion).",
+  "by_warehouse": {
+    "Delhi": {
+      "eligible_orders": 13791,
+      "overall_breach": 88,
+      "wh_breach": 6,
+      "overall_breach_pct": 0.638,
+      "wh_breach_pct": 0.044
+    },
+    "Mumbai": {
+      "eligible_orders": 8817,
+      "overall_breach": 228,
+      "wh_breach": 5,
+      "overall_breach_pct": 2.586,
+      "wh_breach_pct": 0.057
+    },
+    "Bangalore": {
+      "eligible_orders": 8579,
+      "overall_breach": 137,
+      "wh_breach": 12,
+      "overall_breach_pct": 1.597,
+      "wh_breach_pct": 0.14
+    },
+    "Kolkata": {
+      "eligible_orders": 7171,
+      "overall_breach": 76,
+      "wh_breach": 4,
+      "overall_breach_pct": 1.06,
+      "wh_breach_pct": 0.056
+    },
+    "Lucknow": {
+      "eligible_orders": 4337,
+      "overall_breach": 91,
+      "wh_breach": 2,
+      "overall_breach_pct": 2.098,
+      "wh_breach_pct": 0.046
+    },
+    "Hyderabad WH": {
+      "eligible_orders": 3351,
+      "overall_breach": 14,
+      "wh_breach": 1,
+      "overall_breach_pct": 0.418,
+      "wh_breach_pct": 0.03
+    },
+    "Patna WH": {
+      "eligible_orders": 2534,
+      "overall_breach": 3,
+      "wh_breach": 2,
+      "overall_breach_pct": 0.118,
+      "wh_breach_pct": 0.079
+    },
+    "Guwahati WH": {
+      "eligible_orders": 1553,
+      "overall_breach": 1,
+      "wh_breach": 0,
+      "overall_breach_pct": 0.064,
+      "wh_breach_pct": 0.0
+    }
+  }
+}
