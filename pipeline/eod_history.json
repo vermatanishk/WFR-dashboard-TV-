@@ -2187,5 +2187,26 @@
    "Damaged/Defective": 1
   },
   "accepted_tickets": []
+ },
+ "2026-12-12": {
+  "total": 25,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 19,
+   "Damaged/Defective": 1,
+   "Wrong Medicines": 5
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "273935",
+    "order_id": 5131713,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Aravind_BLRWH / Sneha_BLRWH",
+    "packer": "Sneha_BLRWH",
+    "qc": "Seema_BLRWH",
+    "manifester": "Bheemanagowda_BLRWH"
+   }
+  ]
  }
 }
