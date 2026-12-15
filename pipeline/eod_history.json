@@ -2208,5 +2208,26 @@
     "manifester": "Bheemanagowda_BLRWH"
    }
   ]
+ },
+ "2026-12-13": {
+  "total": 21,
+  "accepted": 1,
+  "by_category": {
+   "Wrong Medicines": 8,
+   "Missing/Wrong Qty": 12,
+   "Damaged/Defective": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274108",
+    "order_id": 5130076,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Shrusti_BLRWH",
+    "packer": "Shrusti_BLRWH",
+    "qc": "Kaveri_BLRWH",
+    "manifester": "Roopa_BLRWH"
+   }
+  ]
  }
 }
