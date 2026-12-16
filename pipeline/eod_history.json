@@ -2229,5 +2229,55 @@
     "manifester": "Roopa_BLRWH"
    }
   ]
+ },
+ "2026-12-14": {
+  "total": 26,
+  "accepted": 4,
+  "by_category": {
+   "Wrong Medicines": 5,
+   "Missing/Wrong Qty": 21
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274234",
+    "order_id": 5149967,
+    "category": "Missing/Wrong Qty",
+    "location": "Kolkata",
+    "picker": "Rahulmondal_KOL",
+    "packer": "nasir_KOL",
+    "qc": "Soma_KOL",
+    "manifester": "Santanu_KOL"
+   },
+   {
+    "ticket_id": "274242",
+    "order_id": 5151589,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": "Sahil_DEL",
+    "packer": "Priya_DEL",
+    "qc": "Janvi_DEL",
+    "manifester": "Ruksana_DEL"
+   },
+   {
+    "ticket_id": "274244",
+    "order_id": 5132105,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": "Muskan_Del",
+    "packer": "Ashma_DEL",
+    "qc": "Vikas-DEL",
+    "manifester": "Kishan_DEL"
+   },
+   {
+    "ticket_id": "274295",
+    "order_id": 5176306,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "RohitK / TarunP_MUM",
+    "packer": "TarunP_MUM",
+    "qc": "Salman-K_MUM",
+    "manifester": "Bunty-G-MUM"
+   }
+  ]
  }
 }
