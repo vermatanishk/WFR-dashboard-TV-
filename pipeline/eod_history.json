@@ -2279,5 +2279,36 @@
     "manifester": "Bunty-G-MUM"
    }
   ]
+ },
+ "2026-12-15": {
+  "total": 20,
+  "accepted": 2,
+  "by_category": {
+   "Damaged/Defective": 1,
+   "Missing/Wrong Qty": 17,
+   "Wrong Medicines": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274422",
+    "order_id": 5132162,
+    "category": "Wrong Medicines",
+    "location": "Mumbai",
+    "picker": null,
+    "packer": "AniketP_MUM",
+    "qc": null,
+    "manifester": "Gauravj_MUM"
+   },
+   {
+    "ticket_id": "274426",
+    "order_id": 5152574,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": null,
+    "packer": "PayalA_MUM",
+    "qc": null,
+    "manifester": "Vijay-P_MUM"
+   }
+  ]
  }
 }

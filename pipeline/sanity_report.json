@@ -1,60 +1,60 @@
 {
- "cap": "2026-12-14",
+ "cap": "2026-12-15",
  "window": [
-  "2026-10-16",
-  "2026-12-14"
+  "2026-10-17",
+  "2026-12-15"
  ],
- "generated_at": "2026-12-16T13:49:41Z",
+ "generated_at": "2026-12-17T13:41:39Z",
  "checks": [
   {
    "status": "INFO",
    "section": "1 total",
-   "text": "window 2026-10-16..2026-12-14: 2655 complaints (order x type) = {'Wrong medicine': 402, 'Damage': 943, 'Order swap': 74, 'Missing / short qty': 1029, 'Expiry': 142, 'MRP / batch mismatch': 65}"
+   "text": "window 2026-10-17..2026-12-15: 2648 complaints (order x type) = {'Damage': 936, 'Missing / short qty': 1027, 'Expiry': 140, 'Wrong medicine': 406, 'MRP / batch mismatch': 66, 'Order swap': 73}"
   },
   {
    "status": "INFO",
    "section": "1 total",
-   "text": "source split (return request vs ticket): {'Zoho ticket only': 311, 'Return request only': 1010, 'Return request + ticket': 1334}"
+   "text": "source split (return request vs ticket): {'Return request only': 1016, 'Return request + ticket': 1325, 'Zoho ticket only': 307}"
   },
   {
    "status": "PASS",
    "section": "1 total",
-   "text": "cmp_wfr_export.json: 1638 rows in window vs 1638 in complaints_export"
+   "text": "cmp_wfr_export.json: 1639 rows in window vs 1639 in complaints_export"
   },
   {
    "status": "PASS",
    "section": "1 total",
-   "text": "cmp_damage_export.json: 943 rows in window vs 943 in complaints_export"
+   "text": "cmp_damage_export.json: 936 rows in window vs 936 in complaints_export"
   },
   {
    "status": "PASS",
    "section": "1 total",
-   "text": "cmp_swap_baseline_export.json: 74 rows in window vs 74 in complaints_export"
+   "text": "cmp_swap_baseline_export.json: 73 rows in window vs 73 in complaints_export"
   },
   {
    "status": "INFO",
    "section": "1 total",
-   "text": "311 complaints exist only as a Zoho ticket (no return request) and are counted"
+   "text": "307 complaints exist only as a Zoho ticket (no return request) and are counted"
   },
   {
    "status": "PASS",
    "section": "2 WH accepted",
-   "text": "102 accepted complaint rows; 0 orders without any 'admitted' ticket verdict []"
+   "text": "103 accepted complaint rows; 0 orders without any 'admitted' ticket verdict []"
   },
   {
    "status": "PASS",
    "section": "2 WH accepted",
-   "text": "EOD history: 87 admissions across 60 days; 0 not in the verdict cache []"
+   "text": "EOD history: 89 admissions across 60 days; 0 not in the verdict cache []"
   },
   {
    "status": "PASS",
    "section": "2 WH accepted",
-   "text": "91 admitted verdicts on dashboard tickets in window; 0 whose ORDER is not WH accepted in the baseline (no return request yet / multi-order ticket / complaint type differs): []"
+   "text": "93 admitted verdicts on dashboard tickets in window; 0 whose ORDER is not WH accepted in the baseline (no return request yet / multi-order ticket / complaint type differs): []"
   },
   {
    "status": "INFO",
    "section": "2 WH accepted",
-   "text": "macro table 'WH Accepted' (T-2 capped) sums to 77 in the window; complaint baseline shows 102; EOD 87"
+   "text": "macro table 'WH Accepted' (T-2 capped) sums to 77 in the window; complaint baseline shows 103; EOD 89"
   },
   {
    "status": "PASS",
@@ -69,37 +69,37 @@
   {
    "status": "FAIL",
    "section": "3 swap",
-   "text": "swap export reaches 2026-11-28 (cap 2026-12-14)"
+   "text": "swap export reaches 2026-11-28 (cap 2026-12-15)"
   },
   {
    "status": "INFO",
    "section": "3 swap",
-   "text": "attribution {'Pair not identified': 29, 'Logistics issue': 11, 'WH issue': 40, 'Unclassified': 3}; 32 residual cases (no readable evidence of the other order after image check)"
+   "text": "attribution {'Pair not identified': 35, 'Logistics issue': 11, 'WH issue': 40, 'Unclassified': 3}; 38 residual cases (no readable evidence of the other order after image check)"
   },
   {
    "status": "FAIL",
    "section": "3 swap",
-   "text": "3 residual cases never image-checked [5032553, 4975926, 5044722]"
+   "text": "8 residual cases never image-checked [4975926, 5044722, 4996883, 5041089, 5087749, 5131041]"
   },
   {
-   "status": "FAIL",
+   "status": "PASS",
    "section": "3 swap",
-   "text": "56/61 in-scope swap complaints in the window have a case; 5 missing ['4996883', '5041089', '5087749', '5131041', '5152365']"
+   "text": "61/61 in-scope swap complaints in the window have a case; 0 missing []"
   },
   {
    "status": "FAIL",
    "section": "4 damage",
-   "text": "943 damage complaints; 214 still 'Photo not read yet' in 2026-10-16..2026-12-14"
+   "text": "936 damage complaints; 223 still 'Photo not read yet' in 2026-10-17..2026-12-15"
   },
   {
    "status": "INFO",
    "section": "4 damage",
-   "text": "buckets: [('Photo not read yet', 214), ('Photo shows the product intact - no visible damage', 174), ('Primary pack breached: blister punctured/burst, sachet torn, strip crushed', 158), ('Not photo-read (temperature complaint)', 146), ('Photo not available (no return request)', 54), ('Liquid / gel leaked or spilled', 52), ('Vial label peeled off / flip-off cap loose', 40), ('Product itself defective (split tablet, lumpy formula, dose delivery)', 29), ('Individual carton crushed, torn or water-soaked; product intact', 29), ('Courier / outer shipper crushed or torn; product inside intact', 19), ('Return filed under another reason (photo not checked)', 14), ('Image not relevant: only the app logo, or a photo of a different product', 13), ('No photo on file', 1)]"
+   "text": "buckets: [('Photo not read yet', 223), ('Photo shows the product intact - no visible damage', 171), ('Primary pack breached: blister punctured/burst, sachet torn, strip crushed', 152), ('Not photo-read (temperature complaint)', 142), ('Photo not available (no return request)', 54), ('Liquid / gel leaked or spilled', 51), ('Vial label peeled off / flip-off cap loose', 40), ('Individual carton crushed, torn or water-soaked; product intact', 29), ('Product itself defective (split tablet, lumpy formula, dose delivery)', 28), ('Courier / outer shipper crushed or torn; product inside intact', 19), ('Return filed under another reason (photo not checked)', 13), ('Image not relevant: only the app logo, or a photo of a different product', 13), ('No photo on file', 1)]"
   },
   {
    "status": "PASS",
    "section": "6 order level",
-   "text": "complaint rows: one row per (order, type): 5243 rows, 0 duplicates"
+   "text": "complaint rows: one row per (order, type): 5295 rows, 0 duplicates"
   },
   {
    "status": "PASS",
@@ -109,7 +109,7 @@
   {
    "status": "INFO",
    "section": "6 order level",
-   "text": "WFR complaints to 2026-12-14: 3171 rows = 3149 unique orders (22 orders carry 2+ WFR complaint types, counted once per type by design)"
+   "text": "WFR complaints to 2026-12-15: 3200 rows = 3178 unique orders (22 orders carry 2+ WFR complaint types, counted once per type by design)"
   },
   {
    "status": "PASS",
@@ -129,7 +129,7 @@
   {
    "status": "PASS",
    "section": "7 WH error log",
-   "text": "132 logged orders in 2026-08-26..2026-12-14: 127 counted WH accepted; 0 in-scope WFR complaints of logged orders NOT accepted []"
+   "text": "132 logged orders in 2026-08-26..2026-12-15: 127 counted WH accepted; 0 in-scope WFR complaints of logged orders NOT accepted []"
   },
   {
    "status": "INFO",
@@ -144,22 +144,22 @@
   {
    "status": "PASS",
    "section": "5 fresh",
-   "text": "complaints_export reaches 2026-12-15"
+   "text": "complaints_export reaches 2026-12-16"
   },
   {
    "status": "PASS",
    "section": "5 fresh",
-   "text": "cmp_wfr_export reaches 2026-12-15"
+   "text": "cmp_wfr_export reaches 2026-12-16"
   },
   {
    "status": "PASS",
    "section": "5 fresh",
-   "text": "cmp_damage_export reaches 2026-12-15"
+   "text": "cmp_damage_export reaches 2026-12-16"
   },
   {
    "status": "PASS",
    "section": "5 fresh",
-   "text": "cmp_swap_baseline_export reaches 2026-12-15"
+   "text": "cmp_swap_baseline_export reaches 2026-12-16"
   },
   {
    "status": "FAIL",
@@ -174,7 +174,7 @@
   {
    "status": "PASS",
    "section": "5 fresh",
-   "text": "EOD tab date 2026-12-14"
+   "text": "EOD tab date 2026-12-15"
   },
   {
    "status": "PASS",
@@ -187,6 +187,6 @@
    "text": "archive intact"
   }
  ],
- "fail": 6,
- "pass": 22
+ "fail": 5,
+ "pass": 23
 }
