@@ -1,6 +1,6 @@
-# Known blockers in this container (2026-12-17 7pm scheduled run)
+# Known blockers in this container (2026-12-18 7pm scheduled run)
 
-## This run: 18/25 gates green (7 red) - same structural causes as every recent run
+## This run: 18/25 gates green (7 red) - same 2 structural causes as every recent run
 
 Both connectors worked (ClickHouse org PlatinumRx, service PRx Nucleus; Zoho org 60026539570 via MCP).
 `pipeline/.zoho.env` is still absent, so REST-only scripts (`pull_complaint_tickets.py`, `recheck_wh_comments.py`,
@@ -12,51 +12,52 @@ ticketNumber never by position) and the ClickHouse MCP (results saved straight t
 or written inline when small, kept out of context per the lean-budget mandate).
 
 Work done this run:
-- Checked out detached HEAD again (commits had landed off `main`, same pattern as 2026-12-15/16) - fast-forwarded
-  local `main` onto it and pushed before continuing. Check `git branch`/`git status` for this at the start of
-  every session.
-- Closed the core "WH verdicts read (tickets past T-2)" gate: 23 tickets of T-2=2026-12-15 read live via the Zoho
-  MCP - **2 new admissions** (274422/order 5132162 "we have sent wrong sku", 274426/order 5152574 "we have sent
-  short qty"), 14 denials, 1 unrecognized ("Not received at warehouse"), 6 no_wh_comment.
-- Closed the "provisional verdicts re-read (last 7 days)" gate: 7 stale `no_wh_comment` tickets re-read, all
+- Pulled the 4 trailing ClickHouse `cmp_returns_*` chunks (20 Nov - 18 Dec), closing "returns pull covers through
+  yesterday" (now 2026-08-26..2026-12-18, no gaps).
+- Closed the "provisional verdicts re-read (last 7 days)" gate: 21 stale `no_wh_comment`/`unrecognized` tickets
+  re-read live via the Zoho MCP - 1 new denial (274324), 2 unrecognized (footage-not-available notes), 18
   confirmed no admission.
-- `wh_accepted` 213 -> 215. Pulled packer/manifester for the 2 newly-admitted orders into `eod_chain.json`,
-  rebuilt `build_eod_auto.py` (for_date now 2026-12-15, 2/20 tickets admitted).
-- Closed the complaint-baseline WH-verdict gap: 6 more tickets read the same way (1 denial, 5 no_wh_comment).
+- Re-pulled 5 Zoho complaint-ticket days (12, 13, 15, 16, 17 Dec - either never pulled or pulled <2 days after
+  they ended) via the MCP day-window recipe (`cf_dispositions:Return and Pickup`, hourly/day windows, no `from`
+  offset), closing the "zoho complaint tickets" gate.
+- `extend_consolidated.py` picked up 47 new WFR-category tickets from those days; pulled ClickHouse core chunk
+  c24 (44 orders: returns/pickers/QC + cold flags) and ran `add_core_chunk.py`.
+- Closed the core "WH verdicts read (tickets past T-2)" gate: 13 newly-surfaced tickets of T-2=2026-12-16 read
+  live via the Zoho MCP - **1 new admission** (274536, order 5138646, "we have sent short qty"), 6 denials, 1
+  unrecognized (batch-disclaim note), 5 no_wh_comment. `wh_accepted` 215 -> 216.
+- Closed the complaint-baseline WH-verdict gap: 5 more tickets read the same way (2 denials, 3 no_wh_comment).
   `build_complaints.py` verdict gaps now 0.
-- Pulled the one missing 7-day ClickHouse return-request chunk (2026-12-10..17), closing "returns pull covers
-  through yesterday" (now 2026-08-26..2026-12-17, no gaps).
-- Re-ran `build_swap.py`: picked up 7 new in-scope baseline swap complaints as cases automatically, closing the
-  "swap complaints all covered by a case" gate (61/61, was 55/61).
-- Pulled delivered-order daily counts for 2026-12-05..17 (ClickHouse `marketplace_order_status_log` event 70 +
-  cancel/lost/RTO/test-user exclusions), closing "delivered-orders counts reach T-2".
+- Rebuilt EOD tab for T-2=2026-12-16 (`build_eod_auto.py`): 1 admission (order 5138646); pulled its
+  packer/manifester (status 52/64) into `eod_chain.json` to complete the chain.
 - Rebuilt in order: `build_full_dataset.py`, `build_report.py`, `build_complaints.py`, `cmp_view_spec.py`,
-  `build_monthly.py`, `archive_exports.py`, `swap_view_spec.py`, `build_html.py`.
+  `build_macro_trend.py`, `build_monthly.py`, `archive_exports.py`, `build_html.py`.
 - Tests: `test_wh_comment_classifier.py` 99/99, `test_complaints.py` 1 expected failure (photo backlog, see
   below), `node test_view_js.js wfr damage swap` all cells match.
-- Gates: **18/25 green** (was 17/25 on 2026-12-16), 7 red, all the same 2 structural causes below.
+- Gates: **18/25 green** (was 18/25 on 2026-12-17, same split - new tickets fully absorbed this run).
 
-Gates still red, same 2 structural causes, plus their downstream consequences (unchanged from 16 Dec's note):
+Gates still red, same 2 structural causes, plus their downstream consequences (unchanged from recent runs):
 
 ## 1. cdn.platinumrx.in not in this environment's network allowlist
 
 Confirmed still blocked this run (`curl` to the host returns `connect_rejected, HTTP 403` from the agent proxy).
-Blocks every photo-read-dependent gate: 243 damage-tab complaint rows "Photo not read yet" (up from 222), the
-"WFR root-cause inputs pending" complaints (399, up from 378), and 8 unpaired/unclassified swap cases that still
+Blocks every photo-read-dependent gate: 258 damage-tab complaint rows "Photo not read yet" (up from 243), the
+"WFR root-cause inputs pending" complaints (426, up from 399), and 9 unpaired/unclassified swap cases that still
 need their invoice/label photo read to get a return-state. An unattended run cannot approve `update_environment`
 live - needs the owner to add the host once from an interactive session. This also leaves the order-swap export
-and RCA root-cause export stuck at 2026-11-28, since their remaining inputs are image reads.
+and RCA root-cause export stuck at 2026-11-28, since their remaining inputs are image reads plus REST-scale pulls.
 
 Scoping decision this run (lean-budget mandate, repeated from every run since 2026-11-28): the RCA export, swap
-export, and the 399-complaint WFR root-cause-inputs backlog were deliberately NOT attempted - they need REST at
-scale and/or photo reads that are network-blocked anyway. They need either REST restored at volume or a
-dedicated, larger-budget session once the network allowlist is fixed.
+export, and the growing WFR root-cause-inputs backlog were deliberately NOT attempted at full scale - they need
+REST at volume (pull_swap_tickets.py / pull_swap_routing.py / read_swap_wh.py, pull_dependency.py etc. all REST-
+only, no MCP-fallback recipe exists for the swap/RCA chains the way it does for core tickets and WH verdicts) and/
+or photo reads that are network-blocked anyway. They need either REST restored at volume or a dedicated,
+larger-budget session once the network allowlist is fixed.
 
 ## 2. Zoho Desk REST credentials missing (`pipeline/.zoho.env`)
 
-Still absent. The MCP fallback covered this run's core (30 tickets), complaint-baseline (6 tickets) WH-verdict
-gaps fine, but does not scale to the full RCA/swap chain's REST-only scripts across the full 90-day ticket
-window.
+Still absent. The MCP fallback covered this run's core (13 tickets), provisional re-read (21 tickets), and
+complaint-baseline (5 tickets) WH-verdict gaps fine, but does not scale to the full RCA/swap chain's REST-only
+scripts across the full 90-day ticket window.
 
 To renew REST: Self Client at https://api-console.zoho.in (org 60026539570) -> Generate Code (scopes
 `Desk.tickets.READ,Desk.basic.READ,Desk.search.READ`) -> `pipeline/.zoho.env` -> `python3
