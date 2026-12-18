@@ -2310,5 +2310,26 @@
     "manifester": "Vijay-P_MUM"
    }
   ]
+ },
+ "2026-12-16": {
+  "total": 10,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 6,
+   "Wrong Medicines": 3,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274536",
+    "order_id": 5138646,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Shamim_KOL",
+    "packer": "Priyanka_BLRWH",
+    "qc": "Bharatha_BLRWH",
+    "manifester": "Vasantha"
+   }
+  ]
  }
 }
