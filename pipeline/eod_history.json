@@ -2331,5 +2331,26 @@
     "manifester": "Vasantha"
    }
   ]
+ },
+ "2026-12-17": {
+  "total": 31,
+  "accepted": 1,
+  "by_category": {
+   "Wrong Medicines": 7,
+   "Missing/Wrong Qty": 22,
+   "Damaged/Defective": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274736",
+    "order_id": 5085715,
+    "category": "Wrong Medicines",
+    "location": "Bangalore",
+    "picker": "Mukund_BLRWH / Anusha_BLRWH",
+    "packer": "Mukund_BLRWH",
+    "qc": "Sumathi_BLR",
+    "manifester": "Roopa_BLRWH"
+   }
+  ]
  }
 }
