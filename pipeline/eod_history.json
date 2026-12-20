@@ -2352,5 +2352,36 @@
     "manifester": "Roopa_BLRWH"
    }
   ]
+ },
+ "2026-12-18": {
+  "total": 26,
+  "accepted": 2,
+  "by_category": {
+   "Missing/Wrong Qty": 17,
+   "Wrong Medicines": 8,
+   "Damaged/Defective": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "274886",
+    "order_id": 5203915,
+    "category": "Wrong Medicines",
+    "location": "Delhi",
+    "picker": "Mohd Naushad_DEL / Shivam.KR_DEL",
+    "packer": "Mohd Naushad_DEL",
+    "qc": "Riya_Del",
+    "manifester": "Kishan_DEL"
+   },
+   {
+    "ticket_id": "274889",
+    "order_id": 5232326,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": "Muskan_Del",
+    "packer": "Ashma_DEL",
+    "qc": "Riya_Del",
+    "manifester": "Kishan_DEL"
+   }
+  ]
  }
 }
