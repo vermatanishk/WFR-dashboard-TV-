@@ -2383,5 +2383,37 @@
     "manifester": "Kishan_DEL"
    }
   ]
+ },
+ "2026-12-19": {
+  "total": 31,
+  "accepted": 2,
+  "by_category": {
+   "Missing/Wrong Qty": 22,
+   "Expiry Issue": 1,
+   "Wrong Medicines": 6,
+   "Damaged/Defective": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275044",
+    "order_id": 5234652,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": "Sahil_DEL",
+    "packer": "Pammy_DEL",
+    "qc": "Shivani_DEL",
+    "manifester": "Shubham_DEL"
+   },
+   {
+    "ticket_id": "275049",
+    "order_id": 5221855,
+    "category": "Wrong Medicines",
+    "location": "Bangalore",
+    "picker": "Shwetha1_BLRWH",
+    "packer": "Shwetha1_BLRWH",
+    "qc": "Asha_BLRWH",
+    "manifester": "Roopa_BLRWH"
+   }
+  ]
  }
 }
