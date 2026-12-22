@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-21T13:44:03Z",
+  "generated_at": "2026-12-22T13:40:19Z",
   "sample_note": "Exhaustive pull of all mis-shipment tickets from the live Zoho Desk API for the trailing 90 days - 3455 tickets across 5 categories, not a sample. Location is computed live against ClickHouse for every order. Resolution (WH-Accepted / BOD / Considered BOD) is decided solely by the Warehouse team's own Zoho comment, never the ClickHouse remark. 'Considered BOD' = no confirmed Warehouse-comment verdict yet (no comment, or the comment matched neither the admission nor denial pattern), so it defaults to BOD rather than a confirmed WH-fault admission. Switch Orders found 0 tickets in this window. 120 tickets excluded: no Order ID set on the ticket in Zoho (source data-quality gap, not computable).",
-  "pull_window": "Last 90 days (2026-09-22 to 2026-12-21), exhaustive within that window",
+  "pull_window": "Last 90 days (2026-09-23 to 2026-12-22), exhaustive within that window",
   "tab1": {
     "total_tickets": 3130,
     "total_orders": 3130,
     "total_returns": 2855,
     "wh_accepted": 221,
-    "bod": 2222,
-    "considered_bod": 412,
+    "bod": 2226,
+    "considered_bod": 408,
     "no_return_record": 275,
     "accept_pct": 7.1,
     "reconciles": true,
