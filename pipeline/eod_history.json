@@ -2425,5 +2425,25 @@
    "Damaged/Defective": 1
   },
   "accepted_tickets": []
+ },
+ "2026-12-21": {
+  "total": 20,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 19,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275275",
+    "order_id": 5252411,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Shrusti_BLRWH / Chandana_BLRWH",
+    "packer": "Shrusti_BLRWH",
+    "qc": "Shreekatha_BLRWH",
+    "manifester": "Vasantha"
+   }
+  ]
  }
 }
