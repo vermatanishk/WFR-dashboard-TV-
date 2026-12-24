@@ -2445,5 +2445,55 @@
     "manifester": "Vasantha"
    }
   ]
+ },
+ "2026-12-22": {
+  "total": 27,
+  "accepted": 4,
+  "by_category": {
+   "Missing/Wrong Qty": 25,
+   "Wrong Medicines": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275396",
+    "order_id": 5260400,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Sneha_BLRWH",
+    "packer": "Sneha_BLRWH",
+    "qc": "Seema_BLRWH",
+    "manifester": "Roopa_BLRWH"
+   },
+   {
+    "ticket_id": "275415",
+    "order_id": 5223581,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Anusha_BLRWH",
+    "packer": "Shrusti_BLRWH",
+    "qc": "Sumathi_BLR",
+    "manifester": "Roopa_BLRWH"
+   },
+   {
+    "ticket_id": "275460",
+    "order_id": 5228287,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "MayuriK_MUM / ShreyaG_MUM",
+    "packer": "MayuriK_MUM",
+    "qc": "Tejashree-G_MUM",
+    "manifester": "Bunty-G-MUM"
+   },
+   {
+    "ticket_id": "275482",
+    "order_id": 5283863,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Sneha_BLRWH",
+    "packer": "Sneha_BLRWH",
+    "qc": "Shwetha_BLRWH",
+    "manifester": "Vasantha"
+   }
+  ]
  }
 }

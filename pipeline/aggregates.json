@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-23T13:43:18Z",
+  "generated_at": "2026-12-24T13:40:08Z",
   "sample_note": "Exhaustive pull of all mis-shipment tickets from the live Zoho Desk API for the trailing 90 days - 3504 tickets across 5 categories, not a sample. Location is computed live against ClickHouse for every order. Resolution (WH-Accepted / BOD / Considered BOD) is decided solely by the Warehouse team's own Zoho comment, never the ClickHouse remark. 'Considered BOD' = no confirmed Warehouse-comment verdict yet (no comment, or the comment matched neither the admission nor denial pattern), so it defaults to BOD rather than a confirmed WH-fault admission. Switch Orders found 0 tickets in this window. 121 tickets excluded: no Order ID set on the ticket in Zoho (source data-quality gap, not computable).",
-  "pull_window": "Last 90 days (2026-09-24 to 2026-12-23), exhaustive within that window",
+  "pull_window": "Last 90 days (2026-09-25 to 2026-12-24), exhaustive within that window",
   "tab1": {
     "total_tickets": 3177,
     "total_orders": 3177,
     "total_returns": 2900,
-    "wh_accepted": 222,
-    "bod": 2244,
-    "considered_bod": 434,
+    "wh_accepted": 226,
+    "bod": 2266,
+    "considered_bod": 408,
     "no_return_record": 277,
-    "accept_pct": 7.0,
+    "accept_pct": 7.1,
     "reconciles": true,
     "by_category": [
       {
         "category": "Missing/Wrong Qty",
         "total": 2239,
         "pct_of_total": 70.5,
-        "accepted": 149,
-        "accept_pct": 6.7
+        "accepted": 153,
+        "accept_pct": 6.8
       },
       {
         "category": "Wrong Medicines",
@@ -60,14 +60,14 @@
     {
       "location": "Bangalore",
       "total": 742,
-      "accepted": 92,
-      "accept_pct": 12.4
+      "accepted": 95,
+      "accept_pct": 12.8
     },
     {
       "location": "Mumbai",
       "total": 398,
-      "accepted": 43,
-      "accept_pct": 10.8
+      "accepted": 44,
+      "accept_pct": 11.1
     },
     {
       "location": "Kolkata",
