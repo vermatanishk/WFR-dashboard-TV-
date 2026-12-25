@@ -2495,5 +2495,27 @@
     "manifester": "Vasantha"
    }
   ]
+ },
+ "2026-12-23": {
+  "total": 22,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 16,
+   "Damaged/Defective": 1,
+   "Wrong Medicines": 4,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275549",
+    "order_id": 5238211,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "ShrutiK_MUM / SakshiH_MUM",
+    "packer": "SakshiH_MUM",
+    "qc": "TinaG_MUM",
+    "manifester": "Bunty-G-MUM"
+   }
+  ]
  }
 }
