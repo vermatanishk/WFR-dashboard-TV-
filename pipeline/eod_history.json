@@ -2517,5 +2517,47 @@
     "manifester": "Bunty-G-MUM"
    }
   ]
+ },
+ "2026-12-24": {
+  "total": 34,
+  "accepted": 3,
+  "by_category": {
+   "Wrong Medicines": 5,
+   "Missing/Wrong Qty": 25,
+   "Damaged/Defective": 3,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275705",
+    "order_id": 5290918,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Kavana_BLRWH",
+    "packer": "Kavana_BLRWH",
+    "qc": "Sumathi_BLR",
+    "manifester": "Roopa_BLRWH"
+   },
+   {
+    "ticket_id": "275723",
+    "order_id": 5319126,
+    "category": "Missing/Wrong Qty",
+    "location": "Mumbai",
+    "picker": "AniketP_MUM",
+    "packer": "AniketP_MUM",
+    "qc": "KasturiR_MUM",
+    "manifester": "Bunty-G-MUM"
+   },
+   {
+    "ticket_id": "275784",
+    "order_id": 5242358,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Sneha_BLRWH",
+    "packer": "Sneha_BLRWH",
+    "qc": "Shwetha_BLRWH",
+    "manifester": "Vasantha"
+   }
+  ]
  }
 }
