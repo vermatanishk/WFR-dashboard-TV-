@@ -1,4 +1,4 @@
-WFR Daily Report,2026-12-26T13:40:23Z
+WFR Daily Report,2026-12-27T13:46:15Z
 
 Ticket ID,Order ID,Category,Location,Created Time,Resolution,Reason,Picker,QC Checker
 251426,3324045,Wrong Medicines,Lucknow,2026-08-07T14:32:23.000,Considered BOD,No Warehouse-team Zoho comment on this ticket - treated as BOD by default (unconfirmed resolution),-,-
@@ -3183,7 +3183,7 @@ Ticket ID,Order ID,Category,Location,Created Time,Resolution,Reason,Picker,QC Ch
 275509,5266429,Damaged/Defective,Unknown,2026-12-23T04:04:32.000,No return record,No matching marketplace_return_request row found in ClickHouse for this order,-,-
 275527,5277424,Wrong Medicines,Delhi,2026-12-23T05:33:41.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX""",-,-
 275530,5267928,Missing/Wrong Qty,Bangalore,2026-12-23T05:55:02.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX""",-,-
-275531,5306370,Missing/Wrong Qty,Bangalore,2026-12-23T06:01:20.000,Considered BOD,"Warehouse-team Zoho comment matched no known admission/denial pattern - needs manual review: ""Kindly share the image of medicine u have received"" - treated as BOD by default (unconfirmed resolution)",-,-
+275531,5306370,Missing/Wrong Qty,Bangalore,2026-12-23T06:01:20.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX Mahiboob bee""",-,-
 275532,5264666,Missing/Wrong Qty,Lucknow,2026-12-23T06:04:47.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX""",-,-
 275538,5283514,Missing/Wrong Qty,Bangalore,2026-12-23T06:20:12.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX""",-,-
 275540,5246776,Missing/Wrong Qty,Kolkata,2026-12-23T06:38:50.000,BOD,"Warehouse-team Zoho comment is a denial/non-admission: ""We have sent proper medicine to CX""",-,-
@@ -3240,7 +3240,7 @@ Summary
 Total tickets raised,3234
 Total refunds/returns issued,2947
 WH Accepted,230
-BOD,2305
-Considered BOD,412
+BOD,2306
+Considered BOD,411
 No return record (excluded from refund total),287
 Reconciles (WH Accepted + BOD + Considered BOD == Total refunds/returns),Yes
