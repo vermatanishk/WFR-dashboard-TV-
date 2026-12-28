@@ -2567,5 +2567,36 @@
    "Missing/Wrong Qty": 1
   },
   "accepted_tickets": []
+ },
+ "2026-12-26": {
+  "total": 20,
+  "accepted": 2,
+  "by_category": {
+   "Wrong Medicines": 4,
+   "Damaged/Defective": 3,
+   "Missing/Wrong Qty": 13
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "275998",
+    "order_id": 5304774,
+    "category": "Missing/Wrong Qty",
+    "location": "Delhi",
+    "picker": null,
+    "packer": "Pammy_DEL",
+    "qc": null,
+    "manifester": "Kishan_DEL"
+   },
+   {
+    "ticket_id": "276019",
+    "order_id": 5311718,
+    "category": "Missing/Wrong Qty",
+    "location": "Lucknow",
+    "picker": null,
+    "packer": "Sachin_LKO",
+    "qc": null,
+    "manifester": "Vinod_LKO"
+   }
+  ]
  }
 }
