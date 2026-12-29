@@ -57340,5 +57340,64 @@
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
+ },
+ "276134": {
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "order_id": 5239079,
+  "admitted": false,
+  "rechecked_on": "2026-12-29",
+  "wh_texts": [],
+  "source": "zoho-mcp",
+  "subtype": null
+ },
+ "276099": {
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "order_id": 5252418,
+  "admitted": false,
+  "rechecked_on": "2026-12-29",
+  "wh_texts": [],
+  "source": "zoho-mcp",
+  "subtype": null
+ },
+ "276140": {
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse denial (stock/proper-item template): \"We have sent proper medicine to CX\"",
+  "order_id": 5280545,
+  "admitted": false,
+  "rechecked_on": "2026-12-29",
+  "wh_texts": [
+   "We have sent proper medicine to CX"
+  ],
+  "source": "zoho-mcp",
+  "subtype": null
+ },
+ "276101": {
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "order_id": 5343801,
+  "admitted": false,
+  "rechecked_on": "2026-12-29",
+  "wh_texts": [],
+  "source": "zoho-mcp",
+  "subtype": null
+ },
+ "276159": {
+  "verdict": "unrecognized",
+  "evidence": null,
+  "reason": "Every Warehouse comment was a request-for-evidence or neutral/factual note - no admission or denial found.",
+  "order_id": 5348482,
+  "admitted": false,
+  "rechecked_on": "2026-12-29",
+  "wh_texts": [
+   "Not related to our inventory"
+  ],
+  "source": "zoho-mcp",
+  "subtype": "batch_not_in_inventory"
  }
 }
