@@ -36629,7 +36629,7 @@
   "rechecked_on": "2026-12-01",
   "subtype": null,
   "wh_texts": [
-   "It's not cold chain medicine temparature 25° Naveen"
+   "It's not cold chain medicine temparature 25\u00b0 Naveen"
   ]
  },
  "266746": {
@@ -56100,7 +56100,7 @@
   "reason": "Every Warehouse comment was a request-for-evidence or neutral/factual note - no admission or denial found.",
   "order_id": 5287045,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [
    "Footage not found because it's under maintenance"
   ],
@@ -56112,7 +56112,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5258579,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56135,7 +56135,7 @@
   "reason": "Every Warehouse comment was a request-for-evidence or neutral/factual note - no admission or denial found.",
   "order_id": 5293017,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [
    "Not related to our inventory"
   ],
@@ -56147,7 +56147,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 3467223,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56266,7 +56266,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5040629,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56289,7 +56289,7 @@
   "reason": "Every Warehouse comment was a request-for-evidence or neutral/factual note - no admission or denial found.",
   "order_id": 5040629,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [
    "Footage not found because it's old order"
   ],
@@ -56373,7 +56373,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5281603,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56396,7 +56396,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5226431,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56479,7 +56479,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5261450,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -56995,7 +56995,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5320054,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -57102,7 +57102,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5329587,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -57197,7 +57197,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5289573,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -57220,7 +57220,7 @@
   "reason": "No Warehouse-team comment on this ticket.",
   "order_id": 5226431,
   "admitted": false,
-  "rechecked_on": "2026-12-28",
+  "rechecked_on": "2026-12-30",
   "wh_texts": [],
   "source": "zoho-mcp",
   "subtype": null
@@ -57399,5 +57399,306 @@
   ],
   "source": "zoho-mcp",
   "subtype": "batch_not_in_inventory"
+ },
+ "276272": {
+  "order_id": "5351317",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276307": {
+  "order_id": "5365400",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276305": {
+  "order_id": "5339186",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276304": {
+  "order_id": "5339186",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276289": {
+  "order_id": "5345732",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276314": {
+  "order_id": "5308053",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276293": {
+  "order_id": "5322424",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276308": {
+  "order_id": "5377911",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276313": {
+  "order_id": "5375685",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276310": {
+  "order_id": "5368881",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276303": {
+  "order_id": "5315362",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276301": {
+  "order_id": "5317481",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276262": {
+  "order_id": "5375061",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276300": {
+  "order_id": "5223482",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276299": {
+  "order_id": "5311796",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276296": {
+  "order_id": "5254419",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276294": {
+  "order_id": "5212605",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276291": {
+  "order_id": "5323543",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276297": {
+  "order_id": "5343699",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276263": {
+  "order_id": "5375061",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276282": {
+  "order_id": "5026866",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276205": {
+  "order_id": "5158712",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276316": {
+  "order_id": "5309435",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276317": {
+  "order_id": "5323315",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276319": {
+  "order_id": "5346776",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276320": {
+  "order_id": "5377769",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276321": {
+  "order_id": "5343114",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276323": {
+  "order_id": "5315939",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276325": {
+  "order_id": "5299455",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276326": {
+  "order_id": "5327596",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276328": {
+  "order_id": "5341830",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276329": {
+  "order_id": "5379907",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276330": {
+  "order_id": "5343118",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276333": {
+  "order_id": "5336088",
+  "verdict": "admitted",
+  "evidence": "We have sent short qty to CX",
+  "reason": "Warehouse-team Zoho comment is a genuine admission",
+  "admitted": true
+ },
+ "276335": {
+  "order_id": "5321193",
+  "verdict": "unrecognized",
+  "evidence": "Footage not found because it's under maintenance",
+  "reason": "Warehouse commented but it matched neither the admission nor denial pattern (footage not available)",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276336": {
+  "order_id": "5381031",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276351": {
+  "order_id": "5291228",
+  "verdict": "admitted",
+  "evidence": "We have expired medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a genuine admission",
+  "admitted": true
+ },
+ "276352": {
+  "order_id": "5208879",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276354": {
+  "order_id": "5309952",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276357": {
+  "order_id": "5393251",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
+ },
+ "276379": {
+  "order_id": "5333477",
+  "verdict": "denied",
+  "evidence": "We have sent proper medicine to CX",
+  "reason": "Warehouse-team Zoho comment is a denial template",
+  "admitted": false
+ },
+ "276383": {
+  "order_id": "5385065",
+  "verdict": "no_wh_comment",
+  "evidence": null,
+  "reason": "No Warehouse-team comment on this ticket.",
+  "admitted": false,
+  "rechecked_on": "2026-12-30"
  }
 }

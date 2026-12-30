@@ -2608,5 +2608,36 @@
    "Missing/Wrong Qty": 1
   },
   "accepted_tickets": []
+ },
+ "2026-12-28": {
+  "total": 39,
+  "accepted": 2,
+  "by_category": {
+   "Missing/Wrong Qty": 31,
+   "Wrong Medicines": 6,
+   "Expiry Issue": 2
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "276333",
+    "order_id": 5336088,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Bibi Ameena",
+    "packer": "Sneha_BLRWH",
+    "qc": "Sumathi_BLR",
+    "manifester": "Bheemanagowda_BLRWH"
+   },
+   {
+    "ticket_id": "276351",
+    "order_id": 5291228,
+    "category": "Expiry Issue",
+    "location": "Unknown",
+    "picker": null,
+    "packer": "Kuldeep_Del",
+    "qc": null,
+    "manifester": "Kishan_DEL"
+   }
+  ]
  }
 }
