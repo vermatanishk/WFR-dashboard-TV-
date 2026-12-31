@@ -2639,5 +2639,27 @@
     "manifester": "Kishan_DEL"
    }
   ]
+ },
+ "2026-12-29": {
+  "total": 24,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 11,
+   "Wrong Medicines": 6,
+   "Expiry Issue": 2,
+   "Damaged/Defective": 5
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "276428",
+    "order_id": 5292384,
+    "category": "Missing/Wrong Qty",
+    "location": "Bangalore",
+    "picker": "Pavithra",
+    "packer": "Pavithra",
+    "qc": "Fardeen_BLRWH",
+    "manifester": "Bheemanagowda_BLRWH"
+   }
+  ]
  }
 }
