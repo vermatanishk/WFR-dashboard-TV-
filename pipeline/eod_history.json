@@ -2661,5 +2661,27 @@
     "manifester": "Bheemanagowda_BLRWH"
    }
   ]
+ },
+ "2026-12-30": {
+  "total": 28,
+  "accepted": 1,
+  "by_category": {
+   "Missing/Wrong Qty": 17,
+   "Wrong Medicines": 9,
+   "Damaged/Defective": 1,
+   "Expiry Issue": 1
+  },
+  "accepted_tickets": [
+   {
+    "ticket_id": "276670",
+    "order_id": 5427082,
+    "category": "Wrong Medicines",
+    "location": "Bangalore",
+    "picker": "Nahila_BLRW",
+    "packer": "Veena_BLRWH",
+    "qc": "Bharatha_BLRWH",
+    "manifester": "Vasantha"
+   }
+  ]
  }
 }
